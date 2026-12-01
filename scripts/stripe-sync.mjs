@@ -187,16 +187,16 @@ for (const p of pieces) {
       counts.created++;
       continue;
     }
-    const idem = `${MODE}-${p.slug}-${cents}-${tier}`;
     const pieceUrl = `${config.siteUrl}/piece/${p.slug}/`;
     const product = await stripe.products.create(
-      { name: title, url: pieceUrl, tax_code: config.taxCode, metadata: { piece: p.slug } },
-      { idempotencyKey: `prod-${idem}` },
+      { name: title, url: pieceUrl, tax_code: config.taxCode, metadata: { piece: p.slug } }
     );
     const price = await stripe.prices.create(
-      { product: product.id, unit_amount: cents, currency: config.currency, tax_behavior: 'exclusive' },
-      { idempotencyKey: `price-${idem}` },
+      { product: product.id, unit_amount: cents, currency: config.currency, tax_behavior: 'exclusive' }
     );
+    // No idempotency keys here: Stripe replays a saved error for 24h, so a fixed
+    // settings problem (e.g. tax address) would keep failing. A rare duplicate
+    // link is harmless – only the one written to the piece file is ever shown.
     const link = await stripe.paymentLinks.create(
       {
         line_items: [{ price: price.id, quantity: 1 }],
@@ -208,8 +208,7 @@ for (const p of pieces) {
         after_completion: { type: 'redirect', redirect: { url: `${config.siteUrl}/thanks/` } },
         metadata: { piece: p.slug },
         payment_intent_data: { description: `${title} (${p.slug})`, metadata: { piece: p.slug } },
-      },
-      { idempotencyKey: `link-${idem}` },
+      }
     );
     set(p, 'stripeLink', link.url);
     set(p, 'stripeLinkId', link.id);
