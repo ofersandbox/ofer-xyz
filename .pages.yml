@@ -85,4 +85,4 @@ content:
       - { name: stripeLink, type: string, hidden: true }
       - { name: stripeLinkId, type: string, hidden: true }
       - { name: stripePriceCents, type: number, hidden: true }
-      - { name: soldDate, type: date, hidden: true }
+      - { name: soldDate, type: string, hidden: true } # string, so the CMS never fills in a date
