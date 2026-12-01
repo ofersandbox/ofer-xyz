@@ -12,7 +12,6 @@ dimensions: 12" tall
 clay: Stoneware
 glaze: Carbon-trap shino
 care: Watertight
-stripeLink: https://buy.stripe.com/test_00w28qeHXg0zg378Q4aZi04
 stripeLinkId: plink_1UhyGVC5LELKHwgthNVdBijK
 stripePriceCents: 13000
 ---
