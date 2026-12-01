@@ -12,7 +12,6 @@ dimensions: 6" tall × 6" wide, with drainage hole
 clay: Stoneware
 glaze: Wood ash
 care: Indoor use
-stripeLink: https://buy.stripe.com/test_eVq8wO43jdSr5otc2gaZi00
 stripeLinkId: plink_1UhyGRC5LELKHwgtwZXOUdGT
 stripePriceCents: 5800
 ---
