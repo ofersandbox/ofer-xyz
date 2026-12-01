@@ -35,6 +35,7 @@ content:
       - name: status
         label: Status
         type: select
+        required: true
         default: available
         options:
           values:

@@ -175,6 +175,8 @@ for (const p of pieces) {
     }
 
     // 3) Available → needs a link matching its current price
+    if (!p.doc.has('status')) set(p, 'status', 'available'); // CMS can drop the default
+    del(p, 'soldDate'); // back on sale: forget an old sold date
     const cents = priceCents(p);
     if (!cents) { await save(p); continue; } // no price yet: shows "ask about it"
     if (linkId && get(p, 'stripeLink') && get(p, 'stripePriceCents') === cents) { await save(p); continue; }
