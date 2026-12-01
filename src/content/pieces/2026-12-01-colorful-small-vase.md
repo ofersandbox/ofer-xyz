@@ -1,0 +1,13 @@
+---
+title: Colorful small vase
+images:
+  - ../../assets/pieces/Colorful small vase.jpg
+price: 35
+status: available
+category: vases
+shipping: medium
+date: 2026-12-01
+dimensions: "Diameter: 2.5\" Height 5.5i\""
+clay: Mixed
+glaze: Layered
+---
