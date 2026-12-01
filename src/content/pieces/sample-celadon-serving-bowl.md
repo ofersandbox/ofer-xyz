@@ -12,7 +12,6 @@ dimensions: 10" wide × 4" tall
 clay: Porcelain
 glaze: Pale celadon
 care: Hand wash recommended
-stripeLink: https://buy.stripe.com/test_28E7sK1Vb29J7wB6HWaZi02
 stripeLinkId: plink_1UhyGTC5LELKHwgty1OIATqn
 stripePriceCents: 9500
 ---
