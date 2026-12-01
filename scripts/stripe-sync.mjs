@@ -37,7 +37,23 @@ if (/^sk_live_/.test(key)) {
 }
 const MODE = key.includes('_live_') ? 'LIVE' : 'TEST';
 const stripe = new Stripe(key, { maxNetworkRetries: 3, appInfo: { name: 'ofer-xyz-sync' } });
-console.log(`Stripe sync — ${MODE} mode${DRY ? ' (dry run, nothing will change)' : ''}`);
+console.log(`Stripe sync — ${MODE} mode, key …${key.slice(-4)}${DRY ? ' (dry run, nothing will change)' : ''}`);
+
+// Fail early, with one clear message, if Stripe Tax isn't ready for this key's account.
+if (config.automaticTax) {
+  try {
+    const tax = await stripe.tax.settings.retrieve();
+    console.log(`Stripe Tax status: ${tax.status}`);
+    if (tax.status !== 'active') {
+      const missing = tax.status_details?.pending?.missing_fields?.join(', ') || 'unknown';
+      console.error(`✗ Stripe Tax isn't set up for the account this key belongs to (missing: ${missing}).`);
+      console.error('  Open Settings → Tax in the SAME sandbox/account where the key was created.');
+      process.exit(1);
+    }
+  } catch (e) {
+    console.log(`Stripe Tax status: couldn't check (${e?.code ?? e?.type ?? 'error'}; give the key "Tax Settings: Read" to see it)`);
+  }
+}
 
 // ---------- piece files ----------
 const FM = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
