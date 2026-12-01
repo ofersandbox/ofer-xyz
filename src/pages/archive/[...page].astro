@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PieceGrid from '../../components/PieceGrid.astro';
+import Pagination from '../../components/Pagination.astro';
+import { soldPieces } from '../../lib/pieces';
+import { PAGE_SIZE } from '../../config';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await soldPieces(), { pageSize: PAGE_SIZE });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+<Base title="Past work" description="Pieces that have found a home, and work from the studio.">
+  <section class="wrap section">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Past work</h1>
+    <p class="lede">Pieces that have already found a home. If something here speaks to you, <a href="/contact/">get in touch</a> — I can often make something similar.</p>
+    <PieceGrid pieces={page.data} />
+    <Pagination page={page} />
+  </section>
+</Base>

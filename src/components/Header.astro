@@ -1,0 +1,34 @@
+---
+import { SITE } from '../config';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/shop/', label: 'Shop' },
+  { href: '/archive/', label: 'Past work' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const active = (href: string) => path.startsWith(href) || (href === '/shop/' && path.startsWith('/category/'));
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label={`${SITE.name} home`}>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4h10v3c0 1 4 3 4 10 0 6-4 11-9 11S7 23 7 17c0-7 4-9 4-10z" fill="currentColor"/></svg>
+      <span>{SITE.name}</span>
+    </a>
+    <nav aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} aria-current={active(l.href) ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--bisque); background: rgb(244 237 226 / 85%); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 10; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1rem; }
+  .logo { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--ink); font: 500 1.45rem var(--serif); }
+  .logo svg { width: 26px; height: 26px; color: var(--clay); }
+  nav { display: flex; gap: clamp(0.9rem, 3vw, 2rem); flex-wrap: wrap; }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding-block: 0.25rem; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a[aria-current='page'] { border-color: var(--clay); color: var(--ink); }
+</style>

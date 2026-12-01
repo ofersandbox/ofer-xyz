@@ -1,0 +1,34 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { CATEGORIES } from './config';
+
+const categorySlugs = CATEGORIES.map((c) => c.slug) as [string, ...string[]];
+
+const pieces = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pieces' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      category: z.enum(categorySlugs),
+      // available  – for sale (Buy button appears once the Stripe link exists)
+      // sold       – set automatically by the Stripe sync job, or by hand
+      // not-for-sale – portfolio only
+      status: z.enum(['available', 'sold', 'not-for-sale']).default('available'),
+      price: z.number().positive().optional(), // USD, e.g. 48
+      shipping: z.enum(['small', 'medium', 'large']).default('medium'),
+      images: z.array(image()).min(1),
+      dimensions: z.string().optional(), // e.g. '4" tall × 3.5" wide'
+      clay: z.string().optional(),
+      glaze: z.string().optional(),
+      care: z.string().optional(),
+      // ↓ Managed by scripts/stripe-sync.mjs – don't edit by hand.
+      stripeLink: z.string().url().optional(),
+      stripeLinkId: z.string().optional(),
+      stripePriceCents: z.number().int().optional(),
+      soldDate: z.coerce.date().optional(),
+    }),
+});
+
+export const collections = { pieces };

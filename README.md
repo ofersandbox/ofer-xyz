@@ -1,0 +1,174 @@
+# ofer.xyz: pottery studio website
+
+A fast, static website for one-of-a-kind pottery. **Stripe handles all payments.**
+The site has no server, no database and no login that could be attacked, and card
+details never touch it.
+
+```
+You add a piece (Pages CMS or git push)
+        │
+        ▼
+GitHub Action "Sync shop"  ── runs on every push + hourly
+  • shrinks photos, strips GPS/EXIF data
+  • creates a one-sale-only Stripe payment link for new pieces
+  • marks pieces SOLD when Stripe reports a completed checkout
+  • turns off links for pieces no longer available
+  • commits changes
+        │
+        ▼
+Cloudflare Pages rebuilds & deploys ofer.xyz (free)
+```
+
+**Running costs:** $0/month for hosting. Stripe takes about 2.9% + 30¢ per sale.
+Stripe Tax adds 0.5% per sale. Your domain is a separate cost.
+
+---
+
+## Everyday use
+
+### Add new pieces (the easy way: Pages CMS)
+1. Go to <https://app.pagescms.org>, sign in with GitHub, and open this repository.
+2. **Pieces → Add an entry.** Upload photos (the first is the main one), fill in the
+   title, price, category, box size and description, then **Save**.
+3. Within about 5 minutes the GitHub Action shrinks the photos, creates the Stripe
+   "Buy" link, and the site redeploys with the piece for sale.
+
+Before the Buy link exists, the piece shows "Checkout is being set up — ask about it".
+
+### Add pieces with code instead
+Copy any file in `src/content/pieces/`, put photos in `src/assets/pieces/`, then
+commit and push. Photos straight from your phone are fine, because the Action
+resizes them. iPhone HEIC files won't work: set *Settings → Camera → Formats →
+Most Compatible* so the phone saves JPEGs.
+
+### When something sells
+Nothing to do on the website. Stripe emails you the order with the buyer's address.
+Within an hour the piece is marked **Sold** and moves to *Past work*. Stripe's link
+stops working the moment the piece is paid for, so it can't be sold twice.
+(Very rarely, two people already in checkout at the same moment can both pay.
+The sync log then warns *possible double sale*, and you refund one of them in
+Stripe.)
+
+### Sold in person at a market?
+Set the piece's status to **Sold** in Pages CMS. The next sync turns off its Stripe link.
+
+### Change a price
+Edit the price. The sync turns off the old link and creates a new one.
+
+---
+
+## One-time setup
+
+### 1. Put the code on GitHub
+Create a **private** repository named `ofer-xyz` at <https://github.com/new>, then:
+```bash
+cd ~/Claude/ofer-xyz
+git init -b main && git add -A && git commit -m "Initial site"
+git remote add origin git@github.com:YOUR-USERNAME/ofer-xyz.git
+git push -u origin main
+```
+
+### 2. Create your Stripe account (start in test mode)
+1. Sign up at <https://dashboard.stripe.com/register>. Turn on two-factor
+   authentication right away (*Settings → Personal details*).
+2. Stay in **Test mode** (toggle at the top) until everything works.
+3. **Stripe Tax** (*More → Tax*): set your head-office address in Maryland and add
+   a **Maryland registration**. Maryland charges 6% sales tax on these sales, and
+   you'll need a Maryland sales-and-use-tax license, which is free from the
+   Comptroller of Maryland.
+   Don't want Stripe Tax? Set `"automaticTax": false` in `stripe.config.json`,
+   but then you need another way to collect tax. Ask your accountant.
+4. Create a **restricted key** (*Developers → API keys → Create restricted key*), named
+   `github-sync`, with only these permissions:
+   | Resource | Permission |
+   |---|---|
+   | Products | Write |
+   | Prices | Write |
+   | Payment Links | Write |
+   | Shipping Rates | Write |
+   | Checkout Sessions | Read |
+   | Tax settings (if shown) | Read |
+
+   Everything else stays **None**. Even if this key leaked, it couldn't move money
+   or issue refunds.
+5. In GitHub: *repo → Settings → Secrets and variables → Actions → New repository
+   secret*, name `STRIPE_SECRET_KEY`, value = the `rk_test_…` key.
+6. *Actions tab → Sync shop → Run workflow.* Check that Buy links appear in your
+   piece files, then buy something on the site with Stripe's test card
+   `4242 4242 4242 4242`. Within an hour (or after another manual run) the piece
+   should show as Sold.
+
+### 3. Shipping prices
+Edit the amounts in `stripe.config.json` (small, medium and large box). New
+links use the new rates.
+
+### 4. Host on Cloudflare Pages (free)
+1. <https://dash.cloudflare.com> → *Workers & Pages → Create → Pages → Connect to Git*
+   → pick the repository.
+2. Framework preset **Astro**, build command `npm run build`, output folder `dist`.
+3. After the first deploy: *Custom domains → ofer.xyz*. If your domain's DNS isn't
+   on Cloudflare yet, Cloudflare walks you through it (moving DNS there is free
+   and recommended).
+
+Security headers (a strict Content-Security-Policy, HSTS and anti-framing) are set
+in `public/_headers`.
+
+### 5. Contact form and mailing list
+- **Contact:** create a free form at <https://formspree.io>, copy its endpoint into
+  `CONTACT_FORM_ACTION` in `src/config.ts`.
+- **Mailing list:** sign up at <https://buttondown.com> (free up to 100
+  subscribers), and put your username in `BUTTONDOWN_USERNAME` in `src/config.ts`.
+
+### 6. Go live
+1. In Stripe, switch to **Live mode**, finish account activation (bank account and
+   identity), and repeat the Stripe Tax and restricted-key steps there.
+2. Replace the GitHub secret with the `rk_live_…` key.
+3. Run once locally or via the Action with `--reset-links`, so the test-mode links
+   are forgotten and live ones are created:
+   ```bash
+   STRIPE_SECRET_KEY=rk_live_... npm run stripe:sync -- --reset-links
+   STRIPE_SECRET_KEY=rk_live_... npm run stripe:sync
+   ```
+   (Or delete the `stripeLink`, `stripeLinkId` and `stripePriceCents` lines from
+   available pieces and push.)
+4. Delete the sample pieces: every `sample-*` file in `src/content/pieces/` and
+   `src/assets/pieces/`.
+
+---
+
+## Working on the site locally
+
+Node 22 is installed in `~/.local/node`. Add it to your PATH once:
+```bash
+echo 'export PATH="$HOME/.local/node/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+```
+Then:
+```bash
+npm install
+npm run dev
+```
+Open <http://localhost:4321>.
+
+| Where | What |
+|---|---|
+| `src/config.ts` | Site name, email, Instagram, form endpoints, categories |
+| `src/pages/about.astro` | Your story ✏️ |
+| `src/pages/policies.astro` | Shipping and returns policy ✏️ |
+| `src/content/pieces/*.md` | One file per piece |
+| `src/assets/pieces/` | Piece photos |
+| `src/styles/global.css` | Colors, fonts and look |
+| `stripe.config.json` | Shipping prices, tax, sold message |
+| `scripts/stripe-sync.mjs` | The Stripe automation |
+| `.pages.yml` | Pages CMS dashboard fields |
+
+Adding a category means editing it in **both** `src/config.ts` and `.pages.yml`.
+
+## Security notes
+- Payments, card data and buyer addresses live only in Stripe.
+- The only secret is a restricted Stripe key stored in GitHub's encrypted secrets.
+  Never commit it. `.env` files are git-ignored.
+- Keep two-factor authentication on for GitHub, Stripe, Cloudflare and your domain
+  registrar. Those accounts are the real "keys to the shop".
+- Photos have their EXIF metadata (including GPS location) removed automatically.
+- Sync logs never print buyer details, so they're safe even if the repository is
+  ever made public.

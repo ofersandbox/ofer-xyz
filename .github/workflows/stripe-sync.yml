@@ -1,0 +1,57 @@
+# Shrinks new photos, syncs pieces with Stripe (creates "Buy" links, marks
+# sold pieces), validates the content, and commits any changes. Each commit
+# triggers a fresh Cloudflare Pages deploy.
+name: Sync shop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/pieces/**'
+      - 'src/assets/**'
+      - 'stripe.config.json'
+  schedule:
+    - cron: '17 * * * *' # hourly – picks up new sales
+  workflow_dispatch: {}  # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-shop
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Shrink photos & strip location data
+        run: npm run images
+
+      - name: Sync with Stripe
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+        run: npm run stripe:sync
+
+      - name: Check pieces are valid
+        run: npx astro sync
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- src/content src/assets; then
+            echo "Nothing to commit."; exit 0
+          fi
+          git config user.name  "shop-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content src/assets
+          git commit -m "Shop sync: photos / Stripe links / sold pieces"
+          git pull --rebase
+          git push

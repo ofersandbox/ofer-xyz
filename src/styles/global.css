@@ -1,0 +1,103 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource/work-sans/400.css';
+@import '@fontsource/work-sans/500.css';
+@import '@fontsource/work-sans/600.css';
+
+:root {
+  --clay: #b0603a;        /* terracotta */
+  --clay-dark: #8a4527;
+  --sand: #f4ede2;        /* page background */
+  --paper: #fbf7f0;       /* cards */
+  --bisque: #e8dccb;      /* borders, chips */
+  --ink: #2e241d;         /* text */
+  --ink-soft: #6b5b4e;
+  --sage: #6f7d5c;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(46 36 29 / 6%), 0 8px 24px -12px rgb(46 36 29 / 18%);
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --sans: 'Work Sans', system-ui, sans-serif;
+  --wrap: 1180px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--sand);
+  /* subtle paper grain */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--clay-dark); text-underline-offset: 3px; }
+a:hover { color: var(--clay); }
+:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; }
+
+.wrap { width: min(var(--wrap), 100% - 2.5rem); margin-inline: auto; }
+.section { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.eyebrow {
+  font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--sage); font-weight: 600; margin-bottom: 0.75rem;
+}
+.lede { font-size: 1.2rem; color: var(--ink-soft); max-width: 38rem; }
+.muted { color: var(--ink-soft); }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font: 600 1rem/1 var(--sans);
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--clay);
+  background: var(--clay); color: #fff;
+  text-decoration: none; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--clay-dark); border-color: var(--clay-dark); color: #fff; }
+.btn-ghost { background: transparent; color: var(--clay-dark); }
+.btn-ghost:hover { background: var(--clay); color: #fff; }
+
+input, textarea, select {
+  font: inherit; color: inherit;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--bisque);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+input:focus, textarea:focus { outline: none; border-color: var(--clay); }
+label { font-weight: 500; display: block; margin-bottom: 0.35rem; }
+
+.badge {
+  display: inline-block; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.3rem 0.6rem; border-radius: 999px;
+  background: var(--bisque); color: var(--ink-soft);
+}
+.badge-sold { background: var(--ink); color: var(--sand); }
+.badge-available { background: #e3e8d9; color: #4a5a37; }
+.narrow { max-width: 44rem; }

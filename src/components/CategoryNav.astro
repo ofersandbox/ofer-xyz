@@ -1,0 +1,22 @@
+---
+import { CATEGORIES } from '../config';
+import { availablePieces } from '../lib/pieces';
+interface Props { current?: string }
+const { current } = Astro.props;
+const avail = await availablePieces();
+const counts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, avail.filter((p) => p.data.category === c.slug).length]));
+---
+<nav class="chips" aria-label="Categories">
+  <a href="/shop/" aria-current={!current ? 'page' : undefined}>All <span>{avail.length}</span></a>
+  {CATEGORIES.filter((c) => counts[c.slug] > 0).map((c) => (
+    <a href={`/category/${c.slug}/`} aria-current={current === c.slug ? 'page' : undefined}>{c.label} <span>{counts[c.slug]}</span></a>
+  ))}
+</nav>
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .chips a { text-decoration: none; color: var(--ink); background: var(--paper); border: 1.5px solid var(--bisque); padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.95rem; font-weight: 500; }
+  .chips a span { color: var(--ink-soft); font-weight: 400; margin-left: 0.2rem; }
+  .chips a:hover { border-color: var(--clay); }
+  .chips a[aria-current='page'] { background: var(--ink); border-color: var(--ink); color: var(--sand); }
+  .chips a[aria-current='page'] span { color: var(--bisque); }
+</style>

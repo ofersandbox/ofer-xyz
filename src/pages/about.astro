@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { allPieces } from '../lib/pieces';
+// TODO: replace with a photo of you or the studio, e.g. import studio from '../assets/studio.jpg';
+const studio = (await allPieces())[0]?.data.images[0];
+---
+<Base title="About" description="About the studio and the person behind the pots.">
+  <section class="wrap section about">
+    <div class="copy">
+      <p class="eyebrow">The studio</p>
+      <h1>Hi, I'm Ofer.</h1>
+      <!-- ✏️ Replace these paragraphs with your own story. -->
+      <p class="lede">I make functional pottery in a small home studio in Maryland.</p>
+      <p>Write a few sentences here about how you got into clay, what you love about it, and what draws you to the forms and glazes you make.</p>
+      <p>Then a little about your process: the clay you use, how you fire, how long a piece takes from wet clay to finished pot, and what makes each one different.</p>
+      <p>Finish with an invitation — commissions, studio visits, or simply: <a href="/contact/">say hello</a>.</p>
+    </div>
+    {studio && <Image src={studio} alt="In the studio" widths={[480, 800]} sizes="(min-width: 900px) 40vw, 90vw" />}
+  </section>
+</Base>
+<style>
+  .about { display: grid; gap: 3rem; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 900px) { .about { grid-template-columns: 1.3fr 1fr; } }
+  .copy { max-width: 40rem; }
+  img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 4/5; object-fit: cover; }
+</style>

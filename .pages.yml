@@ -1,0 +1,88 @@
+# Pages CMS (https://pagescms.org) – a free web dashboard for editing this
+# site from your browser or phone. It commits straight to GitHub.
+media:
+  input: src/assets/pieces
+  output: ../../assets/pieces
+  categories: [image]
+
+content:
+  - name: pieces
+    label: Pieces
+    type: collection
+    path: src/content/pieces
+    format: yaml-frontmatter
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      primary: title
+      fields: [title, status, price, category, date]
+      sort: [date, title, price]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: images
+        label: Photos (first one is the main photo)
+        type: image
+        list: true
+        required: true
+      - name: price
+        label: Price (USD, leave empty if not for sale)
+        type: number
+      - name: status
+        label: Status
+        type: select
+        default: available
+        options:
+          values:
+            - { value: available, label: Available }
+            - { value: sold, label: Sold }
+            - { value: not-for-sale, label: Not for sale (portfolio only) }
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - { value: mugs-cups, label: Mugs & Cups }
+            - { value: bowls, label: Bowls }
+            - { value: plates, label: Plates }
+            - { value: vases, label: Vases }
+            - { value: planters, label: Planters }
+            - { value: other, label: Other }
+      - name: shipping
+        label: Shipping box size
+        type: select
+        default: medium
+        options:
+          values:
+            - { value: small, label: Small (mugs, cups, bud vases) }
+            - { value: medium, label: Medium (bowls, plates, planters) }
+            - { value: large, label: Large (big bowls, tall vases) }
+      - name: date
+        label: Date listed
+        type: date
+        required: true
+      - name: dimensions
+        label: Dimensions
+        type: string
+      - name: clay
+        label: Clay
+        type: string
+      - name: glaze
+        label: Glaze
+        type: string
+      - name: care
+        label: Care
+        type: string
+      - name: body
+        label: Description
+        type: text
+      # Managed automatically by the Stripe sync – hidden from the form
+      - { name: stripeLink, type: string, hidden: true }
+      - { name: stripeLinkId, type: string, hidden: true }
+      - { name: stripePriceCents, type: number, hidden: true }
+      - { name: soldDate, type: date, hidden: true }

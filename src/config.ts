@@ -1,0 +1,31 @@
+// Site-wide settings. Edit these, then rebuild.
+export const SITE = {
+  name: 'ofer.xyz',
+  tagline: 'Handmade pottery, one piece at a time',
+  description: 'One-of-a-kind, wheel-thrown pottery made in a small Maryland studio.',
+  location: 'Maryland, USA',
+  email: 'hello@ofer.xyz', // shown on the contact page – change to your real address
+  instagram: '', // e.g. 'https://instagram.com/yourhandle' – leave empty to hide
+};
+
+// Contact form: create a free form at https://formspree.io and paste its endpoint.
+export const CONTACT_FORM_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
+
+// Mailing list: create a free account at https://buttondown.com and put your username here.
+export const BUTTONDOWN_USERNAME = 'YOUR_BUTTONDOWN_USERNAME';
+
+// Piece categories. Keep in sync with the "category" options in .pages.yml.
+export const CATEGORIES = [
+  { slug: 'mugs-cups', label: 'Mugs & Cups' },
+  { slug: 'bowls', label: 'Bowls' },
+  { slug: 'plates', label: 'Plates' },
+  { slug: 'vases', label: 'Vases' },
+  { slug: 'planters', label: 'Planters' },
+  { slug: 'other', label: 'Other' },
+] as const;
+
+export type CategorySlug = (typeof CATEGORIES)[number]['slug'];
+export const categoryLabel = (slug: string) =>
+  CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
+
+export const PAGE_SIZE = 24;

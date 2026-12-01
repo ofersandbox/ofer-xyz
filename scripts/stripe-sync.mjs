@@ -1,0 +1,215 @@
+// Keeps the site's pieces and Stripe in step. Runs hourly in GitHub Actions
+// (.github/workflows/stripe-sync.yml) and whenever you push new pieces.
+//
+//   1. Marks pieces SOLD when a Stripe checkout for them has completed.
+//   2. Turns off the Stripe link of any piece that is no longer available
+//      (sold, sold in person, or switched to "not-for-sale").
+//   3. Creates a one-time-only Stripe payment link for every available piece
+//      that has a price but no link yet (or whose price changed).
+//
+// Usage:
+//   STRIPE_SECRET_KEY=rk_test_... npm run stripe:sync              # do it
+//   STRIPE_SECRET_KEY=rk_test_... npm run stripe:sync -- --dry-run # just report
+//   ... -- --full        check every link's sales history, not just the last 3 days
+//   ... -- --reset-links forget all stored links (use once when switching test → live)
+//
+// Never logs buyer names, emails or addresses: GitHub Action logs may be visible.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import Stripe from 'stripe';
+import YAML from 'yaml';
+
+const PIECES_DIR = 'src/content/pieces';
+const config = JSON.parse(await fs.readFile('stripe.config.json', 'utf8'));
+const args = new Set(process.argv.slice(2));
+const DRY = args.has('--dry-run');
+const FULL = args.has('--full');
+const RESET = args.has('--reset-links');
+const LOOKBACK_DAYS = 3;
+
+const key = process.env.STRIPE_SECRET_KEY;
+if (!key) {
+  console.error('STRIPE_SECRET_KEY is not set. See README → "Connect Stripe".');
+  process.exit(1);
+}
+if (/^sk_live_/.test(key)) {
+  console.warn('⚠ Using an unrestricted live secret key. Please create a restricted key (rk_live_…) instead – see README.');
+}
+const MODE = key.includes('_live_') ? 'LIVE' : 'TEST';
+const stripe = new Stripe(key, { maxNetworkRetries: 3, appInfo: { name: 'ofer-xyz-sync' } });
+console.log(`Stripe sync — ${MODE} mode${DRY ? ' (dry run, nothing will change)' : ''}`);
+
+// ---------- piece files ----------
+const FM = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/;
+
+async function loadPieces() {
+  const files = (await fs.readdir(PIECES_DIR)).filter((f) => f.endsWith('.md'));
+  const pieces = [];
+  for (const f of files) {
+    const file = path.join(PIECES_DIR, f);
+    const raw = await fs.readFile(file, 'utf8');
+    const m = raw.match(FM);
+    if (!m) { console.warn(`  skip ${f}: no front matter`); continue; }
+    const doc = YAML.parseDocument(m[1]);
+    pieces.push({ file, slug: f.replace(/\.md$/, ''), doc, body: m[2], dirty: false });
+  }
+  return pieces;
+}
+const get = (p, k) => p.doc.get(k);
+const set = (p, k, v) => { p.doc.set(k, v); p.dirty = true; };
+const del = (p, k) => { if (p.doc.has(k)) { p.doc.delete(k); p.dirty = true; } };
+async function save(p) {
+  if (!p.dirty || DRY) return;
+  await fs.writeFile(p.file, `---\n${p.doc.toString().trimEnd()}\n---\n${p.body}`);
+  p.dirty = false;
+}
+const priceCents = (p) => {
+  const v = Number(get(p, 'price'));
+  return Number.isFinite(v) && v > 0 ? Math.round(v * 100) : null;
+};
+const today = (unix) => new Date(unix * 1000).toISOString().slice(0, 10);
+
+// ---------- shipping rates (created once, reused) ----------
+const rateCache = {};
+async function shippingRate(tier) {
+  if (rateCache[tier]) return rateCache[tier];
+  const want = config.shipping[tier] ?? config.shipping.medium;
+  const amount = Math.round(want.amount * 100);
+  for await (const r of stripe.shippingRates.list({ active: true, limit: 100 })) {
+    if (r.metadata?.ofer_tier === tier && r.fixed_amount?.amount === amount && r.display_name === want.label) {
+      return (rateCache[tier] = r.id);
+    }
+  }
+  if (DRY) return (rateCache[tier] = `(new ${tier} rate)`);
+  const r = await stripe.shippingRates.create({
+    display_name: want.label,
+    type: 'fixed_amount',
+    fixed_amount: { amount, currency: config.currency },
+    tax_behavior: 'exclusive',
+    delivery_estimate: { minimum: { unit: 'business_day', value: 3 }, maximum: { unit: 'business_day', value: 8 } },
+    metadata: { ofer_tier: tier },
+  });
+  console.log(`  + created shipping rate "${want.label}" ($${want.amount})`);
+  return (rateCache[tier] = r.id);
+}
+
+async function deactivate(linkId) {
+  if (DRY || !linkId) return;
+  try {
+    await stripe.paymentLinks.update(linkId, { active: false });
+  } catch (e) {
+    if (e?.code !== 'resource_missing') throw e; // link from the other mode / deleted: nothing to do
+  }
+}
+
+// ---------- main ----------
+const pieces = await loadPieces();
+const byLink = new Map(pieces.filter((p) => get(p, 'stripeLinkId')).map((p) => [get(p, 'stripeLinkId'), p]));
+const counts = { sold: 0, deactivated: 0, created: 0, errors: 0 };
+
+if (RESET) {
+  for (const p of pieces) {
+    if (get(p, 'status') !== 'available') continue;
+    for (const k of ['stripeLink', 'stripeLinkId', 'stripePriceCents']) del(p, k);
+    await save(p);
+  }
+  console.log('Cleared stored Stripe links on available pieces. Run again without --reset-links to create new ones.');
+  process.exit(0);
+}
+
+// 1) Detect sales
+const since = Math.floor(Date.now() / 1000) - LOOKBACK_DAYS * 86400;
+const paidPerLink = new Map();
+const listParams = { status: 'complete', limit: 100, ...(FULL ? {} : { created: { gte: since } }) };
+for await (const s of stripe.checkout.sessions.list(listParams)) {
+  const linkId = typeof s.payment_link === 'string' ? s.payment_link : s.payment_link?.id;
+  if (!linkId || !byLink.has(linkId)) continue;
+  const list = paidPerLink.get(linkId) ?? [];
+  list.push(s);
+  paidPerLink.set(linkId, list);
+}
+for (const [linkId, sessions] of paidPerLink) {
+  const p = byLink.get(linkId);
+  if (sessions.length > 1) {
+    console.warn(`⚠ ${p.slug}: ${sessions.length} completed checkouts — possible double sale. Check the Stripe dashboard and refund one buyer.`);
+  }
+  if (get(p, 'status') === 'available') {
+    set(p, 'status', 'sold');
+    set(p, 'soldDate', today(Math.min(...sessions.map((s) => s.created))));
+    counts.sold++;
+    console.log(`  $ SOLD: ${p.slug}`);
+  }
+}
+
+for (const p of pieces) {
+  try {
+    const status = get(p, 'status') ?? 'available';
+    const linkId = get(p, 'stripeLinkId');
+
+    // 2) Not for sale any more → make sure the link can't be used
+    if (status !== 'available') {
+      if (get(p, 'stripeLink')) {
+        await deactivate(linkId);
+        del(p, 'stripeLink'); // keep stripeLinkId as a record
+        counts.deactivated++;
+        console.log(`  – link off: ${p.slug} (${status})`);
+      }
+      await save(p);
+      continue;
+    }
+
+    // 3) Available → needs a link matching its current price
+    const cents = priceCents(p);
+    if (!cents) { await save(p); continue; } // no price yet: shows "ask about it"
+    if (linkId && get(p, 'stripeLink') && get(p, 'stripePriceCents') === cents) { await save(p); continue; }
+
+    if (linkId) { await deactivate(linkId); console.log(`  – old link off (price changed): ${p.slug}`); }
+    const title = String(get(p, 'title') ?? p.slug);
+    const tier = String(get(p, 'shipping') ?? 'medium');
+    if (DRY) {
+      console.log(`  + would create link: ${p.slug} ($${cents / 100}, ${tier} shipping)`);
+      counts.created++;
+      continue;
+    }
+    const idem = `${MODE}-${p.slug}-${cents}-${tier}`;
+    const pieceUrl = `${config.siteUrl}/piece/${p.slug}/`;
+    const product = await stripe.products.create(
+      { name: title, url: pieceUrl, tax_code: config.taxCode, metadata: { piece: p.slug } },
+      { idempotencyKey: `prod-${idem}` },
+    );
+    const price = await stripe.prices.create(
+      { product: product.id, unit_amount: cents, currency: config.currency, tax_behavior: 'exclusive' },
+      { idempotencyKey: `price-${idem}` },
+    );
+    const link = await stripe.paymentLinks.create(
+      {
+        line_items: [{ price: price.id, quantity: 1 }],
+        restrictions: { completed_sessions: { limit: 1 } }, // one of a kind: sell once
+        inactive_message: config.soldMessage,
+        shipping_address_collection: { allowed_countries: ['US'] },
+        shipping_options: [{ shipping_rate: await shippingRate(tier) }],
+        automatic_tax: { enabled: Boolean(config.automaticTax) },
+        after_completion: { type: 'redirect', redirect: { url: `${config.siteUrl}/thanks/` } },
+        metadata: { piece: p.slug },
+        payment_intent_data: { description: `${title} (${p.slug})`, metadata: { piece: p.slug } },
+      },
+      { idempotencyKey: `link-${idem}` },
+    );
+    set(p, 'stripeLink', link.url);
+    set(p, 'stripeLinkId', link.id);
+    set(p, 'stripePriceCents', cents);
+    await save(p);
+    counts.created++;
+    console.log(`  + link created: ${p.slug} ($${cents / 100})`);
+  } catch (e) {
+    counts.errors++;
+    console.error(`✗ ${p.slug}: ${e?.message ?? e}`);
+  }
+}
+
+console.log(`Done: ${counts.sold} sold, ${counts.deactivated} link(s) turned off, ${counts.created} link(s) ${DRY ? 'to create' : 'created'}, ${counts.errors} error(s).`);
+if (process.env.GITHUB_STEP_SUMMARY && !DRY) {
+  await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,
+    `### Stripe sync (${MODE})\n| sold | links off | links created | errors |\n|---|---|---|---|\n| ${counts.sold} | ${counts.deactivated} | ${counts.created} | ${counts.errors} |\n`);
+}
+if (counts.errors) process.exit(1);

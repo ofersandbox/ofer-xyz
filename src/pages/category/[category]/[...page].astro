@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import PieceGrid from '../../../components/PieceGrid.astro';
+import Pagination from '../../../components/Pagination.astro';
+import CategoryNav from '../../../components/CategoryNav.astro';
+import { availablePieces } from '../../../lib/pieces';
+import { CATEGORIES, PAGE_SIZE } from '../../../config';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const avail = await availablePieces();
+  return CATEGORIES.flatMap((c) =>
+    paginate(avail.filter((p) => p.data.category === c.slug), {
+      pageSize: PAGE_SIZE,
+      params: { category: c.slug },
+      props: { label: c.label },
+    }),
+  );
+}) satisfies GetStaticPaths;
+
+const { page, label } = Astro.props;
+const { category } = Astro.params;
+---
+<Base title={label} description={`Handmade ${label.toLowerCase()} available now.`}>
+  <section class="wrap section">
+    <p class="eyebrow">Available now</p>
+    <h1>{label}</h1>
+    <CategoryNav current={category} />
+    <PieceGrid pieces={page.data} />
+    <Pagination page={page} />
+  </section>
+</Base>

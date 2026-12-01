@@ -1,0 +1,87 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PieceGrid from '../../components/PieceGrid.astro';
+import { allPieces, availablePieces, formatPrice, isBuyable } from '../../lib/pieces';
+import { categoryLabel } from '../../config';
+
+export const getStaticPaths = (async () => {
+  return (await allPieces()).map((piece) => ({ params: { id: piece.id }, props: { piece } }));
+}) satisfies GetStaticPaths;
+
+const { piece } = Astro.props;
+const d = piece.data;
+const buyable = isBuyable(piece);
+const og = await getImage({ src: d.images[0], width: 1200, format: 'jpg' });
+const related = (await availablePieces())
+  .filter((p) => p.id !== piece.id && p.data.category === d.category)
+  .slice(0, 4);
+const details = [
+  ['Dimensions', d.dimensions],
+  ['Clay', d.clay],
+  ['Glaze', d.glaze],
+  ['Care', d.care],
+].filter(([, v]) => v);
+const shippingNote = { small: 'Ships in a small box', medium: 'Ships in a medium box', large: 'Ships in a large box' }[d.shipping];
+const askHref = `/contact/?piece=${encodeURIComponent(d.title)}`;
+---
+<Base title={d.title} description={`${d.title} — handmade ${categoryLabel(d.category).toLowerCase()} from ofer.xyz.`} image={og.src}>
+  <article class="wrap section piece">
+    <div class="gallery">
+      {d.images.map((img, i) => (
+        <Image src={img} alt={i === 0 ? d.title : `${d.title}, view ${i + 1}`} widths={[480, 800, 1200, 1600]} sizes="(min-width: 900px) 58vw, 100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+      ))}
+    </div>
+
+    <div class="info">
+      <p class="eyebrow"><a href={`/category/${d.category}/`}>{categoryLabel(d.category)}</a></p>
+      <h1>{d.title}</h1>
+
+      {d.status === 'available' && d.price && <p class="price">{formatPrice(d.price)}</p>}
+      {d.status === 'sold' && <p><span class="badge badge-sold">Sold</span></p>}
+      {d.status === 'not-for-sale' && <p><span class="badge">Not for sale</span></p>}
+
+      {piece.rendered?.html && <div class="body" set:html={piece.rendered.html} />}
+
+      {buyable && (
+        <>
+          <a class="btn buy" href={d.stripeLink} rel="noopener">Buy this piece</a>
+          <p class="muted small">Secure checkout by Stripe. {shippingNote}; shipping and sales tax are calculated at checkout. One of a kind — only one available.</p>
+        </>
+      )}
+      {d.status === 'available' && !buyable && (
+        <p class="muted">Checkout for this piece is being set up — <a href={askHref}>ask about it</a>.</p>
+      )}
+      {d.status !== 'available' && (
+        <a class="btn btn-ghost" href={askHref}>Ask about something similar</a>
+      )}
+
+      {details.length > 0 && (
+        <dl class="details">
+          {details.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+        </dl>
+      )}
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="wrap">
+      <h2>More {categoryLabel(d.category).toLowerCase()}</h2>
+      <PieceGrid pieces={related} />
+    </section>
+  )}
+</Base>
+
+<style>
+  .piece { display: grid; gap: clamp(1.5rem, 4vw, 4rem); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .piece { grid-template-columns: 1.4fr 1fr; align-items: start; } .info { position: sticky; top: 6rem; } }
+  .gallery { display: grid; gap: 1rem; }
+  .gallery img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--bisque); }
+  .eyebrow a { color: inherit; text-decoration: none; }
+  .price { font: 500 1.6rem var(--serif); color: var(--clay-dark); }
+  .buy { width: 100%; margin-top: 0.5rem; font-size: 1.05rem; }
+  .small { font-size: 0.88rem; margin-top: 0.75rem; }
+  .details { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.25rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--bisque); }
+  dt { font-weight: 600; } dd { margin: 0; color: var(--ink-soft); }
+</style>

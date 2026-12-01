@@ -1,0 +1,27 @@
+---
+import Newsletter from './Newsletter.astro';
+import { SITE } from '../config';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <Newsletter />
+    <div class="info">
+      <p class="name">{SITE.name}</p>
+      <p class="muted">{SITE.tagline}.<br />Made by hand in {SITE.location}.</p>
+      <p>
+        <a href="/contact/">Contact</a>
+        {SITE.instagram && <> · <a href={SITE.instagram} rel="noopener">Instagram</a></>}
+        · <a href="/policies/">Shipping &amp; returns</a>
+      </p>
+      <p class="muted small">© {year} {SITE.name}. Payments are processed securely by Stripe.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: 4rem; border-top: 1px solid var(--bisque); background: var(--paper); padding-block: 3rem; }
+  .grid { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+  .name { font: 500 1.35rem var(--serif); margin-bottom: 0.25rem; }
+  .small { font-size: 0.85rem; }
+</style>

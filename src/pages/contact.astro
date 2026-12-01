@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_FORM_ACTION, SITE } from '../config';
+---
+<Base title="Contact" description="Questions about a piece, commissions, or just saying hello.">
+  <section class="wrap section contact">
+    <div>
+      <p class="eyebrow">Get in touch</p>
+      <h1>Contact</h1>
+      <p class="lede">Questions about a piece, a commission, or local pickup? Send a note and I'll get back to you within a couple of days.</p>
+      <p class="muted">Or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+    <form action={CONTACT_FORM_ACTION} method="post">
+      <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="100" /></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+      <div><label for="subject">About</label><input id="subject" name="subject" maxlength="200" placeholder="A piece, a commission, a question…" /></div>
+      <div><label for="message">Message</label><textarea id="message" name="message" rows="6" required maxlength="5000"></textarea></div>
+      <!-- Spam honeypot: real people never fill this in -->
+      <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  </section>
+</Base>
+<script>
+  // Pre-fill "About" when arriving from a piece page (?piece=Title)
+  const piece = new URLSearchParams(location.search).get('piece');
+  const subject = document.getElementById('subject') as HTMLInputElement | null;
+  if (piece && subject) subject.value = `About: ${piece.slice(0, 150)}`;
+</script>
+<style>
+  .contact { display: grid; gap: 3rem; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .contact { grid-template-columns: 1fr 1.2fr; } }
+  form { display: grid; gap: 1.1rem; background: var(--paper); padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: var(--radius); box-shadow: var(--shadow); }
+  form .btn { justify-self: start; }
+</style>

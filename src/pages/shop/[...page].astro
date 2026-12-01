@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PieceGrid from '../../components/PieceGrid.astro';
+import Pagination from '../../components/Pagination.astro';
+import CategoryNav from '../../components/CategoryNav.astro';
+import { availablePieces } from '../../lib/pieces';
+import { PAGE_SIZE } from '../../config';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await availablePieces(), { pageSize: PAGE_SIZE });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+<Base title="Shop" description="One-of-a-kind handmade pottery available now.">
+  <section class="wrap section">
+    <p class="eyebrow">Available now</p>
+    <h1>Shop</h1>
+    <p class="lede">Every piece is one of a kind — when it's gone, it's gone. Ships within the US.</p>
+    <CategoryNav />
+    <PieceGrid pieces={page.data} />
+    <Pagination page={page} />
+  </section>
+</Base>

@@ -1,0 +1,19 @@
+---
+import { BUTTONDOWN_USERNAME } from '../config';
+const action = `https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`;
+---
+<form class="newsletter" action={action} method="post" target="_blank">
+  <label for="nl-email">Hear about new kiln openings</label>
+  <p class="muted">A short email when a new batch of pieces goes up. No spam, unsubscribe anytime.</p>
+  <div class="row">
+    <input id="nl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+    <button class="btn" type="submit">Subscribe</button>
+  </div>
+</form>
+
+<style>
+  .newsletter label { font: 500 1.35rem var(--serif); margin-bottom: 0.25rem; }
+  .newsletter p { font-size: 0.95rem; }
+  .row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .row input { flex: 1 1 14rem; }
+</style>

@@ -1,0 +1,14 @@
+---
+import PieceCard from './PieceCard.astro';
+import type { Piece } from '../lib/pieces';
+interface Props { pieces: Piece[] }
+const { pieces } = Astro.props;
+---
+{pieces.length === 0
+  ? <p class="muted empty">Nothing here right now — new pieces come out of the kiln regularly. <a href="#nl-email">Get notified</a>.</p>
+  : <ul class="grid">{pieces.map((p, i) => <li><PieceCard piece={p} eager={i < 4} /></li>)}</ul>}
+
+<style>
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.5vw, 2rem); grid-template-columns: repeat(auto-fill, minmax(min(45%, 240px), 1fr)); }
+  .empty { padding-block: 2rem; }
+</style>

@@ -1,0 +1,12 @@
+{
+  "siteUrl": "https://ofer.xyz",
+  "currency": "usd",
+  "automaticTax": true,
+  "taxCode": "txcd_99999999",
+  "soldMessage": "Sorry — this piece has just sold. Every piece is one of a kind, but new work goes up regularly at ofer.xyz.",
+  "shipping": {
+    "small":  { "label": "Insured shipping (small box)",  "amount": 12 },
+    "medium": { "label": "Insured shipping (medium box)", "amount": 18 },
+    "large":  { "label": "Insured shipping (large box)",  "amount": 28 }
+  }
+}

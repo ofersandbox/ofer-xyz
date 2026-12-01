@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PieceGrid from '../components/PieceGrid.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { availablePieces, allPieces } from '../lib/pieces';
+import { SITE } from '../config';
+
+const avail = await availablePieces();
+const newest = avail.slice(0, 8);
+const hero = (avail[0] ?? (await allPieces())[0])?.data.images[0];
+---
+<Base>
+  <section class="hero wrap section">
+    <div class="copy">
+      <p class="eyebrow">Small-batch studio pottery · {SITE.location}</p>
+      <h1>Pots made slowly, <em>to be used every day.</em></h1>
+      <p class="lede">Wheel-thrown mugs, bowls and vases, each one a little different. New pieces come out of the kiln every few weeks.</p>
+      <div class="ctas">
+        <a class="btn" href="/shop/">Shop available pieces</a>
+        <a class="btn btn-ghost" href="/about/">About the studio</a>
+      </div>
+    </div>
+    {hero && (
+      <div class="art">
+        <Image src={hero} alt="" widths={[480, 800, 1100]} sizes="(min-width: 900px) 40vw, 90vw" loading="eager" />
+      </div>
+    )}
+  </section>
+
+  <section class="wrap section latest">
+    <div class="head">
+      <h2>Fresh from the kiln</h2>
+      <a href="/shop/">See all {avail.length} available →</a>
+    </div>
+    <PieceGrid pieces={newest} />
+  </section>
+
+  <section class="wrap section notes">
+    <div>
+      <h3>One of a kind</h3>
+      <p class="muted">Every piece is thrown, trimmed and glazed by hand. No two are the same, and nothing is restocked.</p>
+    </div>
+    <div>
+      <h3>Made to be used</h3>
+      <p class="muted">Food-safe glazes, fired to stoneware temperatures. Most pieces are dishwasher safe.</p>
+    </div>
+    <div>
+      <h3>Packed with care</h3>
+      <p class="muted">Double-boxed and shipped anywhere in the US. Breakage in transit is on me.</p>
+    </div>
+  </section>
+
+  <section class="wrap section nl">
+    <Newsletter />
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; gap: 3rem; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .hero { grid-template-columns: 1.15fr 1fr; } }
+  h1 em { font-style: italic; color: var(--clay); font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+  .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .art img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px var(--radius) var(--radius); box-shadow: var(--shadow); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .head h2 { margin: 0; }
+  .notes { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); border-top: 1px solid var(--bisque); }
+  .nl { max-width: 40rem; text-align: left; }
+</style>
