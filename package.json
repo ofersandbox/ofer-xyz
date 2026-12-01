@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "images": "node scripts/prepare-images.mjs",
-    "stripe:sync": "node scripts/stripe-sync.mjs"
+    "stripe:sync": "node scripts/stripe-sync.mjs",
+    "live": "zsh scripts/live-preview.sh"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",
