@@ -2,7 +2,7 @@
 title: Brownish Vase with Texture
 images:
   - ../../assets/pieces/brownish vase with texture.jpg
-price: 45
+price: 55
 status: available
 category: vases
 shipping: medium

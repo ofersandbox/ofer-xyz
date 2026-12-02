@@ -3,7 +3,7 @@ title: Small Green and Speckled Bowl
 images:
   - ../../assets/pieces/small green and speckled bowl.jpg
   - ../../assets/pieces/small green and speckled bowl 2.jpg
-price: 37
+price: 40
 status: available
 category: bowls
 shipping: medium

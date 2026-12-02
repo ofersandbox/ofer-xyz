@@ -2,7 +2,7 @@
 title: Brownish and Speckled Vase
 images:
   - ../../assets/pieces/brown and speckled vase.jpg
-price: 45
+price: 55
 status: available
 category: vases
 shipping: medium

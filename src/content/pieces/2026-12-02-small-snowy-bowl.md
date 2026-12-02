@@ -3,7 +3,7 @@ title: Small Snowy Bowl
 images:
   - ../../assets/pieces/small snowy bowl.jpg
   - ../../assets/pieces/small snowy bowl 2.jpg
-price: 27
+price: 30
 status: available
 category: bowls
 shipping: medium

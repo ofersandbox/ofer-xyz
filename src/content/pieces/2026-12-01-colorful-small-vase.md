@@ -5,7 +5,7 @@ images:
 price: 35
 status: available
 category: vases
-shipping: medium
+shipping: small
 date: 2026-12-01
 dimensions: "Diameter: 2.5\" Height 5.5\""
 clay: Mixed

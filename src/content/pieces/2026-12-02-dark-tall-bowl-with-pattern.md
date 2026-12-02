@@ -3,7 +3,7 @@ title: Dark Tall Bowl with Pattern
 images:
   - ../../assets/pieces/dark tall bowl with pattern.jpg
   - ../../assets/pieces/dark tall bowl with pattern 2.jpg
-price: 45
+price: 50
 status: available
 category: bowls
 shipping: medium

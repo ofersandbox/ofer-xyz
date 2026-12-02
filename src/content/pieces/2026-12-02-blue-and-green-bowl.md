@@ -2,7 +2,7 @@
 title: Blue and Green Bowl
 images:
   - ../../assets/pieces/green and blue bowl.jpg
-price: 41
+price: 55
 status: available
 category: bowls
 shipping: medium

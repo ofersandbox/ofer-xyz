@@ -2,7 +2,7 @@
 title: Red and White Bowl
 images:
   - ../../assets/pieces/red and white bowl.jpg
-price: 44
+price: 60
 status: available
 category: bowls
 shipping: medium

@@ -3,7 +3,7 @@ title: Snowy Bowl with Carvings
 images:
   - ../../assets/pieces/snowy bowl with carvings.jpg
   - ../../assets/pieces/snowy bowl with carvings 2.jpg
-price: 45
+price: 55
 status: available
 category: bowls
 shipping: medium

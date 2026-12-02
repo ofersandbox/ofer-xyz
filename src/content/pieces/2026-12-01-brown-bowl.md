@@ -2,7 +2,7 @@
 title: Brown Bowl
 images:
   - ../../assets/pieces/Brown Small Bowl.jpg
-price: 30
+price: 40
 status: available
 category: bowls
 shipping: medium

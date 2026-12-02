@@ -2,7 +2,7 @@
 title: Blue and White Bowl
 images:
   - ../../assets/pieces/small blue. and white bowl.jpg
-price: 40
+price: 65
 status: available
 category: bowls
 shipping: medium

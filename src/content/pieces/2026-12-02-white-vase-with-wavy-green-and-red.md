@@ -2,7 +2,7 @@
 title: White vase with Wavy Green and Red
 images:
   - ../../assets/pieces/white vase with wavy green and red.jpg
-price: 50
+price: 60
 status: available
 category: vases
 shipping: medium

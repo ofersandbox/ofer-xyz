@@ -2,7 +2,7 @@
 title: Red and Speckled small bowl
 images:
   - ../../assets/pieces/Red and Speckled small bowl.jpg
-price: 34
+price: 45
 status: available
 category: bowls
 shipping: medium

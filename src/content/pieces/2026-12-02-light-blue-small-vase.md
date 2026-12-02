@@ -2,10 +2,10 @@
 title: Light Blue small Vase
 images:
   - ../../assets/pieces/light blue small vase.jpg
-price: 30
+price: 32
 status: available
 category: vases
-shipping: medium
+shipping: small
 date: 2026-12-02
 dimensions: "Opening: 4\", Height: 5\""
 stripeLink: https://buy.stripe.com/test_dRmcN41VbbKj9EJ8Q4aZi0C

@@ -2,7 +2,7 @@
 title: Green and White Speckled Bowl
 images:
   - ../../assets/pieces/green and white speckled vase.jpg
-price: 42
+price: 45
 status: available
 category: bowls
 shipping: medium
