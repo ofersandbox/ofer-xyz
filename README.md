@@ -148,8 +148,7 @@ in `public/_headers`.
 2. Replace the GitHub secret with the `rk_live_…` key.
 3. Replace the test links with live ones: *Actions → Sync shop → Run workflow*,
    tick **Replace all Buy links**, and run it.
-4. Delete the sample pieces: every `sample-*` file in `src/content/pieces/` and
-   `src/assets/pieces/`.
+4. Turn off the "work in progress" note: set `SHOP_OPEN = true` in `src/config.ts`.
 
 ---
 
