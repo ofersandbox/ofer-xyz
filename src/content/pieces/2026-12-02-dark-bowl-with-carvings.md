@@ -1,8 +1,8 @@
 ---
 title: Dark Bowl with Carvings
 images:
-  - ../../assets/pieces/dark bowl with carvings.jpg
   - ../../assets/pieces/dark bowl with carving 3.jpg
+  - ../../assets/pieces/dark bowl with carvings 3.jpg
 price: 45
 status: available
 category: bowls
