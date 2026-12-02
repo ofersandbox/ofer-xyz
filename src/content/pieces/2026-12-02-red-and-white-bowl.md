@@ -9,7 +9,7 @@ shipping: medium
 date: 2026-12-01
 dimensions: "Opening: 9\", Height: 3.5\""
 glaze: Glossy clear
-stripeLink: https://buy.stripe.com/test_aFacN4eHX3dN3gl2rGaZi0k
-stripeLinkId: plink_1Ui2NOC5LELKHwgtU6tf5mS8
-stripePriceCents: 4400
+stripeLink: https://buy.stripe.com/test_3cI7sK6br5lV3gl2rGaZi0W
+stripeLinkId: plink_1UiMpqC5LELKHwgtBiYKYtZc
+stripePriceCents: 6000
 ---

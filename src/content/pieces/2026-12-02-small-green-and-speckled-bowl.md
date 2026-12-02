@@ -9,7 +9,7 @@ category: bowls
 shipping: medium
 date: 2026-12-02
 dimensions: "Opening: 6\", Height: 3\""
-stripeLink: https://buy.stripe.com/test_4gM8wO43jeWvg370jyaZi0G
-stripeLinkId: plink_1UiJljC5LELKHwgtCsQ37Vug
-stripePriceCents: 3700
+stripeLink: https://buy.stripe.com/test_8x2dR8eHXdSr3gleaoaZi0X
+stripeLinkId: plink_1UiMprC5LELKHwgtXGQfTu5d
+stripePriceCents: 4000
 ---

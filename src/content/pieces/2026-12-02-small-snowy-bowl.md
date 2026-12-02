@@ -9,7 +9,7 @@ category: bowls
 shipping: medium
 date: 2026-12-02
 dimensions: "Opening: 5.25\", Height: 3.5\""
-stripeLink: https://buy.stripe.com/test_6oUbJ08jz01Bg37c2gaZi0H
-stripeLinkId: plink_1UiJmqC5LELKHwgtmhZXUg2k
-stripePriceCents: 2700
+stripeLink: https://buy.stripe.com/test_bJe8wO7fv3dNdUZ4zOaZi0Y
+stripeLinkId: plink_1UiMpsC5LELKHwgt3u748NVv
+stripePriceCents: 3000
 ---

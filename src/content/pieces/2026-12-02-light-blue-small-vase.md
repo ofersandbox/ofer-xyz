@@ -8,7 +8,7 @@ category: vases
 shipping: small
 date: 2026-12-02
 dimensions: "Opening: 4\", Height: 5\""
-stripeLink: https://buy.stripe.com/test_dRmcN41VbbKj9EJ8Q4aZi0C
-stripeLinkId: plink_1UiJhOC5LELKHwgta757rpTQ
-stripePriceCents: 3000
+stripeLink: https://buy.stripe.com/test_fZubJ0bvL4hRg370jyaZi0V
+stripeLinkId: plink_1UiMpqC5LELKHwgtrv4o5wDZ
+stripePriceCents: 3200
 ---

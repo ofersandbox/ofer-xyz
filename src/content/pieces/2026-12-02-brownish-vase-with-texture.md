@@ -8,7 +8,7 @@ category: vases
 shipping: medium
 date: 2026-12-01
 dimensions: "Mouth: 4.5\" Height: 7\""
-stripeLink: https://buy.stripe.com/test_eVqdR8dDT8y7bMR0jyaZi0l
-stripeLinkId: plink_1Ui2P7C5LELKHwgtiu7b1YJb
-stripePriceCents: 4500
+stripeLink: https://buy.stripe.com/test_7sYdR857n6pZcQV6HWaZi0Q
+stripeLinkId: plink_1UiMpmC5LELKHwgtv6qiq6xN
+stripePriceCents: 5500
 ---
