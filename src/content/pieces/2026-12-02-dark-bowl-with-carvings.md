@@ -1,0 +1,12 @@
+---
+title: Dark Bowl with Carvings
+images:
+  - ../../assets/pieces/dark bowl with carvings.jpg
+  - ../../assets/pieces/dark bowl with carving 3.jpg
+price: 45
+status: available
+category: bowls
+shipping: medium
+date: 2026-12-02
+dimensions: "Opening: 7.5\", Height:4\""
+---
