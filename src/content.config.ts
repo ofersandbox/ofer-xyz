@@ -28,6 +28,7 @@ const pieces = defineCollection({
       stripeLinkId: z.string().optional(),
       stripePriceCents: z.number().int().optional(),
       soldDate: z.coerce.date().optional(),
+      soldShowUntil: z.coerce.date().optional(), // sold piece stays in the shop until this day
     }),
 });
 

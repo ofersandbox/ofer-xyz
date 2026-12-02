@@ -87,3 +87,4 @@ content:
       - { name: stripeLinkId, type: string, hidden: true }
       - { name: stripePriceCents, type: number, hidden: true }
       - { name: soldDate, type: string, hidden: true } # string, so the CMS never fills in a date
+      - { name: soldShowUntil, type: string, hidden: true } # sold piece stays in the shop until this day

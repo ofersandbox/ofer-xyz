@@ -16,6 +16,15 @@ export async function availablePieces() {
   return (await allPieces()).filter((p) => p.data.status === 'available');
 }
 
+/** Sold pieces stay in the shop (marked Sold) until their soldShowUntil day. */
+export const isRecentlySold = (p: Piece, now = new Date()) =>
+  p.data.status === 'sold' && !!p.data.soldShowUntil && now < p.data.soldShowUntil;
+
+/** What the shop and category pages list: everything for sale plus recent sales. */
+export async function shopPieces() {
+  return (await allPieces()).filter((p) => p.data.status === 'available' || isRecentlySold(p));
+}
+
 export async function soldPieces() {
   return (await allPieces())
     .filter((p) => p.data.status !== 'available')

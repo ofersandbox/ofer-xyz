@@ -3,7 +3,8 @@
 //
 //   1. Marks pieces SOLD when a Stripe checkout for them has completed.
 //   2. Turns off the Stripe link of any piece that is no longer available
-//      (sold, sold in person, or switched to "not-for-sale").
+//      (sold, sold in person, or switched to "not-for-sale"). A sold piece stays
+//      in the shop, marked Sold, for `soldShownDays` (stripe.config.json, default 3).
 //   3. Creates a one-time-only Stripe payment link for every available piece
 //      that has a price but no link yet (or whose price changed).
 //
@@ -27,6 +28,7 @@ const DRY = args.has('--dry-run');
 const FULL = args.has('--full');
 const RESET = args.has('--reset-links');
 const LOOKBACK_DAYS = 3;
+const SOLD_SHOWN_DAYS = config.soldShownDays ?? 3; // days a sold piece stays in the shop, marked Sold
 
 const key = process.env.STRIPE_SECRET_KEY;
 if (!key) {
@@ -85,6 +87,9 @@ const priceCents = (p) => {
   return Number.isFinite(v) && v > 0 ? Math.round(v * 100) : null;
 };
 const today = (unix) => new Date(unix * 1000).toISOString().slice(0, 10);
+const todayStr = new Date().toISOString().slice(0, 10); // UTC, same as the site build
+const addDays = (ymd, n) => new Date(Date.parse(`${ymd}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+const ymd = (v) => (v instanceof Date ? v.toISOString() : String(v)).slice(0, 10);
 
 // ---------- shipping rates (created once, reused) ----------
 const rateCache = {};
@@ -145,7 +150,9 @@ for (const [linkId, sessions] of paidPerLink) {
   // test purchase or a refund), the old sale is history: list it again.
   if (get(p, 'status') === 'available' && get(p, 'stripeLink')) {
     set(p, 'status', 'sold');
-    set(p, 'soldDate', today(Math.min(...sessions.map((s) => s.created))));
+    const soldOn = today(Math.min(...sessions.map((s) => s.created)));
+    set(p, 'soldDate', soldOn);
+    if (SOLD_SHOWN_DAYS > 0) set(p, 'soldShowUntil', addDays(soldOn, SOLD_SHOWN_DAYS));
     counts.sold++;
     console.log(`  $ SOLD: ${p.slug}`);
   }
@@ -159,10 +166,23 @@ for (const p of pieces) {
     // 2) Not for sale any more → make sure the link can't be used
     if (status !== 'available') {
       if (get(p, 'stripeLink')) {
+        // Marked Sold by hand (e.g. sold at a market): record the day and keep
+        // it in the shop for a few days, like an online sale.
+        if (status === 'sold' && !get(p, 'soldDate')) set(p, 'soldDate', todayStr);
+        if (status === 'sold' && !get(p, 'soldShowUntil') && SOLD_SHOWN_DAYS > 0) {
+          set(p, 'soldShowUntil', addDays(ymd(get(p, 'soldDate')), SOLD_SHOWN_DAYS));
+        }
         await deactivate(linkId);
         del(p, 'stripeLink'); // keep stripeLinkId as a record
         counts.deactivated++;
         console.log(`  – link off: ${p.slug} (${status})`);
+      }
+      // Its days in the shop are over (or it isn't "sold"): the commit this makes
+      // rebuilds the site, which moves the piece to Past work.
+      const until = get(p, 'soldShowUntil');
+      if (until && (status !== 'sold' || ymd(until) <= todayStr)) {
+        del(p, 'soldShowUntil');
+        console.log(`  · leaves the shop: ${p.slug}`);
       }
       await save(p);
       continue;
@@ -171,6 +191,7 @@ for (const p of pieces) {
     // 3) Available → needs a link matching its current price
     if (!p.doc.has('status')) set(p, 'status', 'available'); // CMS can drop the default
     del(p, 'soldDate'); // back on sale: forget an old sold date
+    del(p, 'soldShowUntil');
     const cents = priceCents(p);
     if (!cents) { await save(p); continue; } // no price yet: shows "ask about it"
     if (!RESET && linkId && get(p, 'stripeLink') && get(p, 'stripePriceCents') === cents) { await save(p); continue; }

@@ -46,7 +46,8 @@ Most Compatible* so the phone saves JPEGs.
 
 ### When something sells
 Nothing to do on the website. Stripe emails you the order with the buyer's address.
-Within an hour the piece is marked **Sold** and moves to *Past work*. Stripe's link
+Within an hour the piece is marked **Sold**. It stays in the shop with a Sold badge
+for 3 days (`soldShownDays` in `stripe.config.json`), then moves to *Past work*. Stripe's link
 stops working the moment the piece is paid for, so it can't be sold twice.
 (Very rarely, two people already in checkout at the same moment can both pay.
 The sync log then warns *possible double sale*, and you refund one of them in

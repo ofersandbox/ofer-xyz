@@ -1,9 +1,9 @@
 ---
 import { CATEGORIES } from '../config';
-import { availablePieces } from '../lib/pieces';
+import { shopPieces } from '../lib/pieces';
 interface Props { current?: string }
 const { current } = Astro.props;
-const avail = await availablePieces();
+const avail = await shopPieces();
 const counts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, avail.filter((p) => p.data.category === c.slug).length]));
 ---
 <nav class="chips" aria-label="Categories">

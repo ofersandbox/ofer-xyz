@@ -5,11 +5,11 @@ import PieceGrid from '../../components/PieceGrid.astro';
 import Pagination from '../../components/Pagination.astro';
 import CategoryNav from '../../components/CategoryNav.astro';
 import ShopNotice from '../../components/ShopNotice.astro';
-import { availablePieces } from '../../lib/pieces';
+import { shopPieces } from '../../lib/pieces';
 import { PAGE_SIZE } from '../../config';
 
 export const getStaticPaths = (async ({ paginate }) => {
-  return paginate(await availablePieces(), { pageSize: PAGE_SIZE });
+  return paginate(await shopPieces(), { pageSize: PAGE_SIZE });
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
