@@ -10,6 +10,7 @@ date: 2026-12-01
 dimensions: "Opening: 8.5:  height: 4.75\""
 clay: White
 glaze: Clear
-stripeLinkId: plink_1Ui1y1C5LELKHwgtrC82C9Oc
+stripeLinkId: plink_1UiEf3C5LELKHwgtiTl42QTA
 stripePriceCents: 4200
+stripeLink: https://buy.stripe.com/test_eVq5kCfM1g0zg37giwaZi0w
 ---
