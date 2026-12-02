@@ -8,8 +8,9 @@ export const SITE = {
   instagram: '', // e.g. 'https://instagram.com/yourhandle' – leave empty to hide
 };
 
-// Contact form: create a free form at https://formspree.io and paste its endpoint.
-export const CONTACT_FORM_ACTION = 'https://formspree.io/f/xoedgzek';
+// Contact form: handled by the site's own Cloudflare Worker (worker/index.js),
+// which emails each message to the CONTACT_TO secret set in Cloudflare.
+export const CONTACT_FORM_ACTION = '/api/contact';
 
 // Mailing list: create a free account at https://buttondown.com and put your username here.
 export const BUTTONDOWN_USERNAME = 'YOUR_BUTTONDOWN_USERNAME';

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
+---
+<Base title="Message not sent" description="Your message couldn't be sent.">
+  <section class="wrap section narrow">
+    <p class="eyebrow">Contact</p>
+    <h1>Sorry, that didn't go through</h1>
+    <p class="lede">Please check that your name, email and message are filled in, then <a href="/contact/">try again</a> in a minute.</p>
+    <p class="muted">If it still doesn't work, email me directly at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  </section>
+</Base>
