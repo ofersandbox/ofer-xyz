@@ -12,8 +12,11 @@ export const SITE = {
 // which emails each message to the CONTACT_TO secret set in Cloudflare.
 export const CONTACT_FORM_ACTION = '/api/contact';
 
-// Mailing list: create a free account at https://buttondown.com and put your username here.
-export const BUTTONDOWN_USERNAME = 'YOUR_BUTTONDOWN_USERNAME';
+// Mailing list: create a free account at https://buttondown.com and put your username
+// here (e.g. 'oferceramics'). While it's empty the sign-up box is hidden everywhere.
+// When you turn it on, also add https://buttondown.com to form-action in public/_headers.
+export const BUTTONDOWN_USERNAME = '';
+export const NEWSLETTER_ON = BUTTONDOWN_USERNAME !== '';
 
 // Piece categories. Keep in sync with the "category" options in .pages.yml.
 export const CATEGORIES = [

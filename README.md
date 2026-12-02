@@ -131,8 +131,10 @@ in `public/_headers`.
   Spam protection: hidden trap field, same-site check, 5 posts/minute per visitor.
   To test locally: run
   `npm run build && npx wrangler dev`; emails are saved as files instead of sent.
-- **Mailing list:** sign up at <https://buttondown.com> (free up to 100
-  subscribers), and put your username in `BUTTONDOWN_USERNAME` in `src/config.ts`.
+- **Mailing list (currently off):** sign up at <https://buttondown.com> (free up to
+  100 subscribers), put your username in `BUTTONDOWN_USERNAME` in `src/config.ts`, and
+  add `https://buttondown.com` to `form-action` in `public/_headers`. The sign-up box
+  then appears on the home page and in every page's footer.
 
 ### 6. Go live
 1. In Stripe, switch to **Live mode**, finish account activation (bank account and

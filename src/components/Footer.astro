@@ -1,18 +1,18 @@
 ---
 import Newsletter from './Newsletter.astro';
-import { SITE } from '../config';
+import { NEWSLETTER_ON, SITE } from '../config';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap grid">
-    <Newsletter />
+    {NEWSLETTER_ON && <Newsletter />}
     <div class="info">
       <p class="name">{SITE.name}</p>
       <p class="muted">{SITE.tagline}.<br />Made by hand in {SITE.location}.</p>
       <p>
         <a href="/contact/">Contact</a>
-        {SITE.instagram && <> · <a href={SITE.instagram} rel="noopener">Instagram</a></>}
-        · <a href="/policies/">Shipping &amp; returns</a>
+        {SITE.instagram && <>{' · '}<a href={SITE.instagram} rel="noopener">Instagram</a></>}
+        {' · '}<a href="/policies/">Shipping &amp; returns</a>
       </p>
       <p class="muted small">© {year} {SITE.name}. Payments are processed securely by Stripe.</p>
     </div>
