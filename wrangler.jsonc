@@ -1,0 +1,10 @@
+// Cloudflare Workers config: serves the built static site from dist/.
+// Security headers come from public/_headers (copied into dist/ by the build).
+{
+  "name": "ofer-xyz",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
