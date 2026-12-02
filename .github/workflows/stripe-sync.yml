@@ -1,6 +1,6 @@
 # Shrinks new photos, syncs pieces with Stripe (creates "Buy" links, marks
 # sold pieces), validates the content, and commits any changes. Each commit
-# triggers a fresh Cloudflare Pages deploy.
+# triggers a fresh Cloudflare deploy.
 name: Sync shop
 
 on:
@@ -12,7 +12,12 @@ on:
       - 'stripe.config.json'
   schedule:
     - cron: '17 * * * *' # hourly – picks up new sales
-  workflow_dispatch: {}  # "Run workflow" button in the Actions tab
+  workflow_dispatch:     # "Run workflow" button in the Actions tab
+    inputs:
+      reset_links:
+        description: 'Replace all Buy links (after changing the site address, shipping prices, or test → live)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,7 +44,7 @@ jobs:
       - name: Sync with Stripe
         env:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
-        run: npm run stripe:sync
+        run: npm run stripe:sync -- ${{ inputs.reset_links && '--reset-links' || '' }}
 
       - name: Check pieces are valid
         run: npx astro sync

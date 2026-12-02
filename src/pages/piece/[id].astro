@@ -4,7 +4,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PieceGrid from '../../components/PieceGrid.astro';
 import { allPieces, availablePieces, formatPrice, isBuyable } from '../../lib/pieces';
-import { categoryLabel } from '../../config';
+import { categoryLabel, SITE } from '../../config';
 
 export const getStaticPaths = (async () => {
   return (await allPieces()).map((piece) => ({ params: { id: piece.id }, props: { piece } }));
@@ -26,7 +26,7 @@ const details = [
 const shippingNote = { small: 'Ships in a small box', medium: 'Ships in a medium box', large: 'Ships in a large box' }[d.shipping];
 const askHref = `/contact/?piece=${encodeURIComponent(d.title)}`;
 ---
-<Base title={d.title} description={`${d.title} — handmade ${categoryLabel(d.category).toLowerCase()} from ofer.xyz.`} image={og.src}>
+<Base title={d.title} description={`${d.title} — handmade ${categoryLabel(d.category).toLowerCase()} from ${SITE.name}.`} image={og.src}>
   <article class="wrap section piece">
     <div class="gallery">
       {d.images.map((img, i) => (

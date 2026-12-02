@@ -1,4 +1,7 @@
-# ofer.xyz: pottery studio website
+# Ofer Ceramics: pottery studio website
+
+Live at <https://ofer-ceramics.studio>. (The repository, Cloudflare Worker and local
+folder are still named `ofer-xyz`; that's internal only.)
 
 A fast, static website for one-of-a-kind pottery. **Stripe handles all payments.**
 The site has no server, no database and no login that could be attacked, and card
@@ -16,7 +19,7 @@ GitHub Action "Sync shop"  ── runs on every push + hourly
   • commits changes
         │
         ▼
-Cloudflare Pages rebuilds & deploys ofer.xyz (free)
+Cloudflare (Workers static assets) rebuilds & deploys ofer-ceramics.studio (free)
 ```
 
 **Running costs:** $0/month for hosting. Stripe takes about 2.9% + 30¢ per sale.
@@ -54,6 +57,10 @@ Set the piece's status to **Sold** in Pages CMS. The next sync turns off its Str
 
 ### Change a price
 Edit the price. The sync turns off the old link and creates a new one.
+
+### Replace every Buy link
+Needed after changing the site address, shipping prices or Stripe mode (test → live):
+*Actions → Sync shop → Run workflow*, tick **Replace all Buy links**, run.
 
 ---
 
@@ -102,13 +109,13 @@ git push -u origin main
 Edit the amounts in `stripe.config.json` (small, medium and large box). New
 links use the new rates.
 
-### 4. Host on Cloudflare Pages (free)
-1. <https://dash.cloudflare.com> → *Workers & Pages → Create → Pages → Connect to Git*
-   → pick the repository.
-2. Framework preset **Astro**, build command `npm run build`, output folder `dist`.
-3. After the first deploy: *Custom domains → ofer.xyz*. If your domain's DNS isn't
-   on Cloudflare yet, Cloudflare walks you through it (moving DNS there is free
-   and recommended).
+### 4. Host on Cloudflare (free) – done
+The site is a Cloudflare Worker serving static files (`wrangler.jsonc`), connected to
+this GitHub repository: every push to `main` rebuilds and redeploys it.
+- Settings used: build command `npm run build`, deploy command `npx wrangler deploy`.
+- Domain: `ofer-ceramics.studio`, registered with Cloudflare and added under
+  *Workers & Pages → ofer-xyz → Settings → Domains & Routes*. Keep **auto-renew** on.
+- Fallback address: <https://ofer-xyz.ofer-zajicek.workers.dev>.
 
 Security headers (a strict Content-Security-Policy, HSTS and anti-framing) are set
 in `public/_headers`.
@@ -123,14 +130,8 @@ in `public/_headers`.
 1. In Stripe, switch to **Live mode**, finish account activation (bank account and
    identity), and repeat the Stripe Tax and restricted-key steps there.
 2. Replace the GitHub secret with the `rk_live_…` key.
-3. Run once locally or via the Action with `--reset-links`, so the test-mode links
-   are forgotten and live ones are created:
-   ```bash
-   STRIPE_SECRET_KEY=rk_live_... npm run stripe:sync -- --reset-links
-   STRIPE_SECRET_KEY=rk_live_... npm run stripe:sync
-   ```
-   (Or delete the `stripeLink`, `stripeLinkId` and `stripePriceCents` lines from
-   available pieces and push.)
+3. Replace the test links with live ones: *Actions → Sync shop → Run workflow*,
+   tick **Replace all Buy links**, and run it.
 4. Delete the sample pieces: every `sample-*` file in `src/content/pieces/` and
    `src/assets/pieces/`.
 

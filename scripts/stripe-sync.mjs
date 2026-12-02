@@ -11,7 +11,8 @@
 //   STRIPE_SECRET_KEY=rk_test_... npm run stripe:sync              # do it
 //   STRIPE_SECRET_KEY=rk_test_... npm run stripe:sync -- --dry-run # just report
 //   ... -- --full        check every link's sales history, not just the last 3 days
-//   ... -- --reset-links forget all stored links (use once when switching test → live)
+//   ... -- --reset-links replace every available piece's Buy link (after changing the
+//                        site address, shipping prices, or switching test → live)
 //
 // Never logs buyer names, emails or addresses: GitHub Action logs may be visible.
 import fs from 'node:fs/promises';
@@ -123,16 +124,6 @@ const pieces = await loadPieces();
 const byLink = new Map(pieces.filter((p) => get(p, 'stripeLinkId')).map((p) => [get(p, 'stripeLinkId'), p]));
 const counts = { sold: 0, deactivated: 0, created: 0, errors: 0 };
 
-if (RESET) {
-  for (const p of pieces) {
-    if (get(p, 'status') !== 'available') continue;
-    for (const k of ['stripeLink', 'stripeLinkId', 'stripePriceCents']) del(p, k);
-    await save(p);
-  }
-  console.log('Cleared stored Stripe links on available pieces. Run again without --reset-links to create new ones.');
-  process.exit(0);
-}
-
 // 1) Detect sales
 const since = Math.floor(Date.now() / 1000) - LOOKBACK_DAYS * 86400;
 const paidPerLink = new Map();
@@ -179,9 +170,9 @@ for (const p of pieces) {
     del(p, 'soldDate'); // back on sale: forget an old sold date
     const cents = priceCents(p);
     if (!cents) { await save(p); continue; } // no price yet: shows "ask about it"
-    if (linkId && get(p, 'stripeLink') && get(p, 'stripePriceCents') === cents) { await save(p); continue; }
+    if (!RESET && linkId && get(p, 'stripeLink') && get(p, 'stripePriceCents') === cents) { await save(p); continue; }
 
-    if (linkId) { await deactivate(linkId); console.log(`  – old link off (price changed): ${p.slug}`); }
+    if (linkId) { await deactivate(linkId); console.log(`  – old link off (${RESET ? 'replacing all links' : 'price changed'}): ${p.slug}`); }
     const title = String(get(p, 'title') ?? p.slug);
     const tier = String(get(p, 'shipping') ?? 'medium');
     if (DRY) {

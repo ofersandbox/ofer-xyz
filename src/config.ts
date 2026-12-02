@@ -1,10 +1,10 @@
 // Site-wide settings. Edit these, then rebuild.
 export const SITE = {
-  name: 'ofer.xyz',
+  name: 'Ofer Ceramics',
   tagline: 'Handmade pottery, one piece at a time',
   description: 'One-of-a-kind, wheel-thrown pottery made in a small Maryland studio.',
   location: 'Maryland, USA',
-  email: 'hello@ofer.xyz', // shown on the contact page – change to your real address
+  email: 'hello@ofer-ceramics.studio', // shown on the contact page – change to your real address
   instagram: '', // e.g. 'https://instagram.com/yourhandle' – leave empty to hide
 };
 

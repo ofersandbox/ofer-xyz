@@ -1,9 +1,9 @@
 {
-  "siteUrl": "https://ofer.xyz",
+  "siteUrl": "https://ofer-ceramics.studio",
   "currency": "usd",
   "automaticTax": true,
   "taxCode": "txcd_99999999",
-  "soldMessage": "Sorry — this piece has just sold. Every piece is one of a kind, but new work goes up regularly at ofer.xyz.",
+  "soldMessage": "Sorry — this piece has just sold. Every piece is one of a kind, but new work goes up regularly at ofer-ceramics.studio.",
   "shipping": {
     "small":  { "label": "Insured shipping (small box)",  "amount": 12 },
     "medium": { "label": "Insured shipping (medium box)", "amount": 18 },

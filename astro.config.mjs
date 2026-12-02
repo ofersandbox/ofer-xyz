@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://ofer.xyz',
+  site: 'https://ofer-ceramics.studio',
   trailingSlash: 'ignore',
   build: {
     // Keep CSS/JS in separate files so the strict Content-Security-Policy
