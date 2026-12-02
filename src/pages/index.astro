@@ -4,12 +4,16 @@ import Base from '../layouts/Base.astro';
 import PieceGrid from '../components/PieceGrid.astro';
 import Newsletter from '../components/Newsletter.astro';
 import ShopNotice from '../components/ShopNotice.astro';
-import { availablePieces, allPieces } from '../lib/pieces';
+import { availablePieces, allPieces, formatPrice } from '../lib/pieces';
+import featured from '../data/featured.json';
 import { NEWSLETTER_ON, SITE } from '../config';
 
 const avail = await availablePieces();
 const newest = avail.slice(0, 8);
-const hero = (avail[0] ?? (await allPieces())[0])?.data.images[0];
+// Piece of the day: picked daily by scripts/pick-featured.mjs (Sync shop action).
+const all = await allPieces();
+const pick = avail.find((p) => p.id === featured.piece) ?? avail[0] ?? all[0];
+const hero = pick?.data.images[0];
 ---
 <Base>
   <div class="wrap notice-top"><ShopNotice /></div>
@@ -24,9 +28,16 @@ const hero = (avail[0] ?? (await allPieces())[0])?.data.images[0];
       </div>
     </div>
     {hero && (
-      <div class="art">
-        <Image src={hero} alt="" widths={[480, 800, 1100]} sizes="(min-width: 900px) 40vw, 90vw" loading="eager" />
-      </div>
+      <figure class="art">
+        <a href={`/piece/${pick.id}/`} aria-label={`Piece of the day: ${pick.data.title}`}>
+          <Image src={hero} alt={pick.data.title} widths={[480, 800, 1100]} sizes="(min-width: 900px) 40vw, 90vw" loading="eager" />
+        </a>
+        <figcaption>
+          <span class="eyebrow">Piece of the day</span>
+          <a href={`/piece/${pick.id}/`}>{pick.data.title}</a>
+          {pick.data.status === 'available' && pick.data.price && <span class="muted">· {formatPrice(pick.data.price)}</span>}
+        </figcaption>
+      </figure>
     )}
   </section>
 
@@ -65,6 +76,11 @@ const hero = (avail[0] ?? (await allPieces())[0])?.data.images[0];
   @media (min-width: 900px) { .hero { grid-template-columns: 1.15fr 1fr; } }
   h1 em { font-style: italic; color: var(--clay); font-variation-settings: 'SOFT' 100, 'WONK' 1; }
   .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .art { margin: 0; }
+  .art figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; margin-top: 0.85rem; justify-content: center; }
+  .art figcaption .eyebrow { margin: 0; width: 100%; text-align: center; }
+  .art figcaption a { font: 500 1.1rem var(--serif); text-decoration: none; }
+  .art figcaption a:hover { text-decoration: underline; }
   .art img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px var(--radius) var(--radius); box-shadow: var(--shadow); }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
   .head h2 { margin: 0; }

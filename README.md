@@ -53,6 +53,12 @@ stops working the moment the piece is paid for, so it can't be sold twice.
 The sync log then warns *possible double sale*, and you refund one of them in
 Stripe.)
 
+### Piece of the day
+The big photo on the home page changes every day: the hourly *Sync shop* job picks
+a random piece that's for sale, avoiding the last 30 picks, just after midnight
+(Maryland time). It's stored in `src/data/featured.json`. To pick a new one right
+away, run `npm run featured -- --force` and push.
+
 ### Sold in person at a market?
 Set the piece's status to **Sold** in Pages CMS. The next sync turns off its Stripe link.
 

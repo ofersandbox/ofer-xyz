@@ -1,5 +1,5 @@
 # Shrinks new photos, syncs pieces with Stripe (creates "Buy" links, marks
-# sold pieces), validates the content, and commits any changes. Each commit
+# sold pieces), picks the home page's piece of the day, validates the content, and commits any changes. Each commit
 # triggers a fresh Cloudflare deploy.
 name: Sync shop
 
@@ -46,17 +46,21 @@ jobs:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
         run: npm run stripe:sync -- ${{ inputs.reset_links && '--reset-links' || '' }}
 
+      - name: Pick the home page's piece of the day
+        run: npm run featured
+
       - name: Check pieces are valid
         run: npx astro sync
 
       - name: Commit changes
         run: |
-          if git diff --quiet -- src/content src/assets; then
+          git add -N src/data
+          if git diff --quiet -- src/content src/assets src/data; then
             echo "Nothing to commit."; exit 0
           fi
           git config user.name  "shop-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content src/assets
-          git commit -m "Shop sync: photos / Stripe links / sold pieces"
+          git add src/content src/assets src/data
+          git commit -m "Shop sync: photos / Stripe links / sold pieces / piece of the day"
           git pull --rebase
           git push
