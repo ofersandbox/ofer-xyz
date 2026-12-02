@@ -9,4 +9,7 @@ category: bowls
 shipping: medium
 date: 2026-12-02
 dimensions: "Opening: 8\", Height: 4.5\""
+stripeLink: https://buy.stripe.com/test_3cI28qfM16pZaIN5DSaZi0t
+stripeLinkId: plink_1UiEIJC5LELKHwgtk63hmGyC
+stripePriceCents: 4500
 ---
