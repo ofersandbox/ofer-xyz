@@ -3,7 +3,7 @@ title: Red and White medium bowl
 images:
   - ../../assets/pieces/Red and White medium bowl.jpg
 price: 42
-status: available
+status: sold
 category: bowls
 shipping: medium
 date: 2026-12-01
