@@ -9,7 +9,7 @@ export const SITE = {
 };
 
 // Contact form: create a free form at https://formspree.io and paste its endpoint.
-export const CONTACT_FORM_ACTION = 'https://formspree.io/f/YOUR_FORM_ID';
+export const CONTACT_FORM_ACTION = 'https://formspree.io/f/xoedgzek';
 
 // Mailing list: create a free account at https://buttondown.com and put your username here.
 export const BUTTONDOWN_USERNAME = 'YOUR_BUTTONDOWN_USERNAME';
