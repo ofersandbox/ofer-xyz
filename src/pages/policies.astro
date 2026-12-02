@@ -1,22 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const mail = `mailto:${SITE.email}`;
+const UPDATED = 'December 2026';
 ---
-<Base title="Shipping & returns">
-  <section class="wrap section narrow">
+<Base title="Shipping & returns" description={`Shipping, returns, breakage and care policies for ${SITE.name}.`}>
+  <section class="wrap section narrow policies">
     <p class="eyebrow">The fine print</p>
     <h1>Shipping &amp; returns</h1>
-    <!-- ✏️ Review and adjust these policies to match how you actually work. -->
+    <p class="lede">Every piece is made by hand and packed with care. If something isn't right, <a href={mail}>email me</a> and I'll make it right.</p>
+
     <h2>Shipping</h2>
-    <p>I ship within the United States only. Pieces are double-boxed and usually ship within 3–5 business days. Shipping is calculated at checkout based on the size of the piece.</p>
-    <h2>Local pickup</h2>
-    <p>Local to Maryland? <a href="/contact/">Get in touch</a> before buying and we can arrange pickup.</p>
-    <h2>Breakage</h2>
-    <p>If a piece arrives broken, email a photo of the piece and the box within 7 days and I'll refund you in full.</p>
+    <p>I ship within the United States only. Orders ship within <strong>1–3 business days</strong> of purchase, double-boxed and insured. Shipping cost is calculated at checkout based on the size of the piece.</p>
+    <p>I don't offer local pickup. All orders are shipped.</p>
+
+    <h2>Changed your mind before it ships?</h2>
+    <p>You can cancel your order for a full refund any time <strong>before it ships</strong>. Just <a href={mail}>email me</a> as soon as you can. Once a piece has shipped, the returns policy below applies.</p>
+
+    <h2>If a piece arrives broken</h2>
+    <p>It's rare, but it happens. Email me within <strong>14 days of delivery</strong> with photos of the broken piece and the box it came in, and I'll give you a <strong>full refund, including shipping</strong>. Please keep the box and packing materials until we've sorted it out, in case the carrier asks to see them.</p>
+
     <h2>Returns</h2>
-    <p>Because every piece is one of a kind, I accept returns within 14 days of delivery if the piece is unused. Return shipping is paid by the buyer.</p>
+    <p>If a piece isn't right for you, you can return it within <strong>30 days of delivery</strong>. It must be unused and in its original condition. Please <a href={mail}>email me</a> before sending it back. Return shipping is paid by the buyer, so pack it well: a piece that breaks on its way back can't be refunded. Once it arrives, I'll refund the price of the piece. The original shipping cost isn't refundable.</p>
+
+    <h2>Refunds</h2>
+    <p>Refunds go back to your original payment method through Stripe. They usually appear within 5–10 business days, depending on your bank.</p>
+
+    <h2>Handmade, one of a kind</h2>
+    <p>Each piece is thrown, glazed and fired by hand, so small variations such as uneven glaze, drips, pinholes or tiny marks from the kiln are part of its character, not defects. The photos show the actual piece you'll receive. Colors can look slightly different on different screens.</p>
+
+    <h2>Care</h2>
+    <p>Pieces meant for food and drink are finished with <strong>food-safe glazes</strong>. I recommend <strong>washing them by hand</strong> to keep them looking their best for years. Avoid sudden temperature changes, like taking a piece from the fridge straight into a hot oven. Any special care for a particular piece is listed on its page.</p>
+
     <h2>Sales tax</h2>
     <p>Sales tax is calculated at checkout where required.</p>
+
     <h2>Payments &amp; privacy</h2>
-    <p>Payments are handled entirely by Stripe. This website never sees or stores your card details. Your name and address are only used to ship your order.</p>
+    <p>Payments are handled entirely by Stripe. This website never sees or stores your card details. Your name and address are used only to ship your order and to contact you about it. They're never sold or shared.</p>
+
+    <h2>Questions?</h2>
+    <p>Email <a href={mail}>{SITE.email}</a> or use the <a href="/contact/">contact form</a>. I usually reply within a couple of days.</p>
+
+    <p class="muted small">Last updated {UPDATED}.</p>
   </section>
 </Base>
+
+<style>
+  .policies h2 { margin-top: 2.25rem; }
+  .small { font-size: 0.88rem; margin-top: 2.5rem; }
+</style>
