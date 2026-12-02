@@ -3,7 +3,7 @@ title: Speckled and Green Swirl small bowl
 images:
   - ../../assets/pieces/Speckled and Green Swirl small bowl.jpg
   - ../../assets/pieces/Speckled and Green Swirl small bowl 2.jpg
-price: 51
+price: 48
 status: available
 category: bowls
 shipping: medium

@@ -3,7 +3,7 @@ title: Large Brown and Speckled Bowl
 images:
   - ../../assets/pieces/large brown and speckled bowl.jpg
   - ../../assets/pieces/large brown and speckled bowl 2.jpg
-price: 62
+price: 75
 status: available
 category: bowls
 shipping: large

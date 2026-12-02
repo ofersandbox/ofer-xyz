@@ -2,7 +2,7 @@
 title: Speckled Vase with Green Wave
 images:
   - ../../assets/pieces/Speckled Vase with Green Wave.jpg
-price: 41
+price: 60
 status: available
 category: vases
 shipping: medium

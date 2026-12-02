@@ -1,5 +1,6 @@
 ---
 title: Green and Speckled Vase
+price: 62
 images:
   - ../../assets/pieces/Green and Speckled vase.jpg
 status: available
