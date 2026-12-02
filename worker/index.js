@@ -5,9 +5,9 @@
 // wrangler.jsonc).
 //
 // Safety:
-//   • It can only send to the inbox in the CONTACT_TO secret, which must be a
-//     verified destination in Cloudflare Email Routing — it can't be used to
-//     send mail to anyone else.
+//   • It can only send to one inbox (CONTACT_INBOX / destination_address in
+//     wrangler.jsonc), a verified destination in Cloudflare Email Routing —
+//     Cloudflare refuses anything else, so it can't be used to mail anyone else.
 //   • Input is length-limited and checked; the visitor's email goes in Reply-To
 //     only after a strict check (no line breaks, so no header injection).
 //   • Only accepts posts from the site's own pages (Origin check), is rate
@@ -62,20 +62,20 @@ export default {
       message && message.length <= LIMITS.message;
     if (!valid) return back('/contact/problem/?r=invalid');
 
-    if (!env.CONTACT_TO || !env.CONTACT_EMAIL) {
-      console.error('contact: CONTACT_TO secret or CONTACT_EMAIL binding missing');
+    if (!env.CONTACT_INBOX || !env.CONTACT_EMAIL) {
+      console.error('contact: CONTACT_INBOX variable or CONTACT_EMAIL binding missing');
       return back('/contact/problem/?r=server');
     }
 
     const raw = mime({
       from: `"Ofer Ceramics website" <${FROM}>`,
-      to: env.CONTACT_TO,
+      to: env.CONTACT_INBOX,
       replyTo: email,
       subject: `Website message: ${subject || 'from ' + name}`.slice(0, 250),
       text: `Name: ${name}\nEmail: ${email}\nAbout: ${subject || '—'}\n\n${message}\n\n—\nSent from the contact form on ofer-ceramics.studio. Reply to this email to answer ${name}.\n`,
     });
     try {
-      await env.CONTACT_EMAIL.send(new EmailMessage(FROM, env.CONTACT_TO, raw));
+      await env.CONTACT_EMAIL.send(new EmailMessage(FROM, env.CONTACT_INBOX, raw));
     } catch (e) {
       console.error('contact: send failed:', e?.message ?? e);
       return back('/contact/problem/?r=server');

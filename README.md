@@ -124,12 +124,12 @@ in `public/_headers`.
 ### 5. Contact form and mailing list
 - **Contact:** the form posts to the site's own tiny Cloudflare Worker
   (`worker/index.js`), which emails each message to you through Cloudflare Email
-  Routing. No third-party form service sees your messages. One-time setup in
-  Cloudflare: *Workers & Pages → ofer-xyz → Settings → Variables and Secrets → Add*,
-  type **Secret**, name `CONTACT_TO`, value = your inbox (it must be a *verified
-  destination address* under Email Routing). Replies go straight to the visitor.
+  Routing. No third-party form service sees your messages. The inbox is set in
+  `wrangler.jsonc` (`destination_address` and `CONTACT_INBOX`, keep them the same); it
+  must be a *verified destination address* under Email Routing. Replies go
+  straight to the visitor.
   Spam protection: hidden trap field, same-site check, 5 posts/minute per visitor.
-  To test locally: put `CONTACT_TO=you@example.com` in `.dev.vars`, run
+  To test locally: run
   `npm run build && npx wrangler dev`; emails are saved as files instead of sent.
 - **Mailing list:** sign up at <https://buttondown.com> (free up to 100
   subscribers), and put your username in `BUTTONDOWN_USERNAME` in `src/config.ts`.
