@@ -3,7 +3,7 @@ title: Colorful small vase
 images:
   - ../../assets/pieces/Colorful small vase.jpg
 price: 35
-status: not-for-sale
+status: available
 category: vases
 shipping: medium
 date: 2026-12-01
