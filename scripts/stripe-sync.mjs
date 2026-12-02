@@ -140,7 +140,10 @@ for (const [linkId, sessions] of paidPerLink) {
   if (sessions.length > 1) {
     console.warn(`⚠ ${p.slug}: ${sessions.length} completed checkouts — possible double sale. Check the Stripe dashboard and refund one buyer.`);
   }
-  if (get(p, 'status') === 'available') {
+  // Only a sale through the piece's current, live link counts. If the link was
+  // already turned off and you set the piece back to Available (e.g. after a
+  // test purchase or a refund), the old sale is history: list it again.
+  if (get(p, 'status') === 'available' && get(p, 'stripeLink')) {
     set(p, 'status', 'sold');
     set(p, 'soldDate', today(Math.min(...sessions.map((s) => s.created))));
     counts.sold++;
