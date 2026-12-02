@@ -29,3 +29,7 @@ export const categoryLabel = (slug: string) =>
   CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
 
 export const PAGE_SIZE = 24;
+
+// While false, the home page and shop pages show a "site in progress – purchasing
+// isn't available yet" note. Set to true when you go live with Stripe.
+export const SHOP_OPEN = false;

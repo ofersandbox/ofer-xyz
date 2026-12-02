@@ -1,0 +1,23 @@
+---
+import { SHOP_OPEN } from '../config';
+---
+{!SHOP_OPEN && (
+  <aside class="shop-notice" role="note">
+    <strong>This site is a work in progress.</strong>{' '}
+    Purchasing pieces isn't available yet. Please check back soon, or{' '}
+    <a href="/contact/">get in touch</a>{' '}if something catches your eye.
+  </aside>
+)}
+
+<style>
+  .shop-notice {
+    margin: 0 0 1.75rem;
+    padding: 0.9rem 1.15rem;
+    border: 1.5px solid var(--clay);
+    border-left-width: 6px;
+    border-radius: var(--radius);
+    background: #fbf4ea;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+</style>

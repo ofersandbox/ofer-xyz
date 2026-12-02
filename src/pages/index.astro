@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PieceGrid from '../components/PieceGrid.astro';
 import Newsletter from '../components/Newsletter.astro';
+import ShopNotice from '../components/ShopNotice.astro';
 import { availablePieces, allPieces } from '../lib/pieces';
 import { SITE } from '../config';
 
@@ -11,6 +12,7 @@ const newest = avail.slice(0, 8);
 const hero = (avail[0] ?? (await allPieces())[0])?.data.images[0];
 ---
 <Base>
+  <div class="wrap notice-top"><ShopNotice /></div>
   <section class="hero wrap section">
     <div class="copy">
       <p class="eyebrow">Small-batch studio pottery · {SITE.location}</p>
@@ -65,5 +67,7 @@ const hero = (avail[0] ?? (await allPieces())[0])?.data.images[0];
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
   .head h2 { margin: 0; }
   .notes { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); border-top: 1px solid var(--bisque); }
+  .notice-top { padding-top: 1.5rem; }
+  .notice-top :global(.shop-notice) { margin-bottom: 0; }
   .nl { max-width: 40rem; text-align: left; }
 </style>

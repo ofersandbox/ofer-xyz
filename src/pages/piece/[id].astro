@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PieceGrid from '../../components/PieceGrid.astro';
+import ShopNotice from '../../components/ShopNotice.astro';
 import { allPieces, availablePieces, formatPrice, isBuyable } from '../../lib/pieces';
 import { categoryLabel, SITE } from '../../config';
 
@@ -44,6 +45,7 @@ const askHref = `/contact/?piece=${encodeURIComponent(d.title)}`;
 
       {piece.rendered?.html && <div class="body" set:html={piece.rendered.html} />}
 
+      {d.status === 'available' && <ShopNotice />}
       {buyable && (
         <>
           <a class="btn buy" href={d.stripeLink} rel="noopener">Buy this piece</a>

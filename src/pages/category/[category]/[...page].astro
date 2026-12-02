@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import PieceGrid from '../../../components/PieceGrid.astro';
 import Pagination from '../../../components/Pagination.astro';
 import CategoryNav from '../../../components/CategoryNav.astro';
+import ShopNotice from '../../../components/ShopNotice.astro';
 import { availablePieces } from '../../../lib/pieces';
 import { CATEGORIES, PAGE_SIZE } from '../../../config';
 
@@ -25,6 +26,7 @@ const { category } = Astro.params;
   <section class="wrap section">
     <p class="eyebrow">Available now</p>
     <h1>{label}</h1>
+    <ShopNotice />
     <CategoryNav current={category} />
     <PieceGrid pieces={page.data} />
     <Pagination page={page} />
