@@ -1,27 +1,73 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { allPieces } from '../lib/pieces';
-// TODO: replace with a photo of you or the studio, e.g. import studio from '../assets/studio.jpg';
-const studio = (await allPieces())[0]?.data.images[0];
+import pittsburgh from '../assets/about/pittsburgh-studio.jpg';
+import maryland from '../assets/about/maryland-studio.jpg';
+import kiln from '../assets/about/kiln-loaded.jpg';
+import coloredClay from '../assets/about/colored-clay-bowl.jpg';
 ---
-<Base title="About" description="About the studio and the person behind the pots.">
+<Base title="About" description="A programmer who always loved clay: the story behind Ofer Ceramics, a small basement pottery studio in Maryland.">
   <section class="wrap section about">
     <div class="copy">
       <p class="eyebrow">The studio</p>
       <h1>Hi, I'm Ofer.</h1>
-      <!-- ✏️ Replace these paragraphs with your own story. -->
-      <p class="lede">I make functional pottery in a small home studio in Maryland.</p>
-      <p>Write a few sentences here about how you got into clay, what you love about it, and what draws you to the forms and glazes you make.</p>
-      <p>Then a little about your process: the clay you use, how you fire, how long a piece takes from wet clay to finished pot, and what makes each one different.</p>
-      <p>Finish with an invitation — commissions, studio visits, or simply: <a href="/contact/">say hello</a>.</p>
+      <p class="lede">I make wheel-thrown pottery, mostly vases and bowls, in a basement studio in Maryland. Every piece is one of a kind.</p>
+      <p>For most of my career I was a computer programmer, but clay was always something I was drawn to. When I lived in Pittsburgh, I finally decided to give it a try. My friend Stephen and I signed up for a class at the Pittsburgh Center for the Arts, then took a couple more around the city. Before long we had each bought a wheel and a kiln and set up our own studios in our basements.</p>
+      <p>After long days in front of a screen, there was something wonderful about taking a lump of mud and turning it into something you can actually use. I made a lot of pots and gave most of them away to family and friends. It was always a thrill to visit someone's home and spot one of my pieces on a shelf or on the dinner table.</p>
+      <p>Work took me from Pittsburgh to California and then to Maryland. The wheel and kiln came along, and I unpacked the studio in my half-finished basement. For close to twenty years it didn't get much use, but now that I'm retired I'm back at the wheel, and the shelves are filling up again.</p>
     </div>
-    {studio && <Image src={studio} alt="In the studio" widths={[480, 800]} sizes="(min-width: 900px) 40vw, 90vw" />}
+    <figure>
+      <Image src={pittsburgh} alt="Ofer at the wheel throwing a large pot in his wood-panelled Pittsburgh basement studio, with shelves of unfired pots behind him" widths={[480, 800, 1200]} sizes="(min-width: 900px) 40vw, 90vw" loading="eager" />
+      <figcaption>Throwing in my first basement studio, in Pittsburgh.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section">
+    <div class="narrow">
+      <h2>The studio today</h2>
+      <p>Almost everything I make is thrown on the wheel, mostly in stoneware with some porcelain, and fired to cone 6 in my Skutt electric kiln. I use ready-mixed glazes, and I learn a lot from other potters on YouTube, always picking up new ideas and techniques.</p>
+    </div>
+    <div class="pair">
+      <figure>
+        <Image src={maryland} alt="Wire shelves full of unfired bowls, cups and vases in a basement studio, with a Skutt electric kiln in the background" widths={[480, 800, 1200]} sizes="(min-width: 800px) 45vw, 90vw" />
+        <figcaption>Pots drying on the shelves in Maryland, with the kiln behind them.</figcaption>
+      </figure>
+      <figure>
+        <Image src={kiln} alt="Looking down into an electric kiln packed with vases and bowls, some in two colors of clay, ready for a glaze firing" widths={[480, 800, 1200]} sizes="(min-width: 800px) 45vw, 90vw" />
+        <figcaption>A kiln load, glazed and ready to fire.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section feature">
+    <figure>
+      <Image src={coloredClay} alt="A speckled white bowl with dark blue streaks of colored clay spiraling around it" widths={[480, 800, 1200]} sizes="(min-width: 900px) 40vw, 90vw" />
+    </figure>
+    <div class="copy">
+      <h2>Spirals of colored clay</h2>
+      <p>Lately I've been experimenting with colored clay. I mix stain into white clay and work it in while the pot is on the wheel, so the color spirals through the walls as it rises. I can guide it, but I can't fully control it, so no two pieces ever come out the same. That's a big part of the fun.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="narrow">
+      <h2>What's next</h2>
+      <p>Vases are my favorite thing to make, and I'm working on throwing them taller. My big goal is a moon jar, the large round vessel I've long admired, and I'm planning to try teapots too.</p>
+      <p>I'm not taking custom orders yet, because I'm still experimenting with shapes and glazes. But new pieces come out of the kiln regularly, so check the <a href="/shop/">shop</a> now and then. If something catches your eye, or you'd just like to say hello, <a href="/contact/">I'd love to hear from you</a>.</p>
+    </div>
   </section>
 </Base>
+
 <style>
-  .about { display: grid; gap: 3rem; grid-template-columns: 1fr; align-items: start; }
-  @media (min-width: 900px) { .about { grid-template-columns: 1.3fr 1fr; } }
+  .about, .feature { display: grid; gap: 3rem; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 900px) {
+    .about { grid-template-columns: 1.3fr 1fr; }
+    .feature { grid-template-columns: 1fr 1.2fr; align-items: center; }
+  }
   .copy { max-width: 40rem; }
-  img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 4/5; object-fit: cover; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+  figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--ink-soft); }
+  .pair { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin-top: 1.75rem; }
+  @media (min-width: 800px) { .pair { grid-template-columns: 1fr 1fr; } .pair img { aspect-ratio: 4 / 3; object-fit: cover; } }
 </style>

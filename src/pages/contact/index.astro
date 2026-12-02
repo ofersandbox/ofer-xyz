@@ -2,18 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import { CONTACT_FORM_ACTION, SITE } from '../../config';
 ---
-<Base title="Contact" description="Questions about a piece, commissions, or just saying hello.">
+<Base title="Contact" description="Questions about a piece or an order, or just saying hello.">
   <section class="wrap section contact">
     <div>
       <p class="eyebrow">Get in touch</p>
       <h1>Contact</h1>
-      <p class="lede">Questions about a piece, a commission, or an order? Send a note and I'll get back to you within a couple of days.</p>
+      <p class="lede">Questions about a piece or an order, or just want to say hello? Send a note and I'll get back to you within a couple of days.</p>
       <p class="muted">Or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     </div>
     <form action={CONTACT_FORM_ACTION} method="post">
       <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="100" /></div>
       <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
-      <div><label for="subject">About</label><input id="subject" name="subject" maxlength="200" placeholder="A piece, a commission, a question…" /></div>
+      <div><label for="subject">About</label><input id="subject" name="subject" maxlength="200" placeholder="A piece, an order, a question…" /></div>
       <div><label for="message">Message</label><textarea id="message" name="message" rows="6" required maxlength="5000"></textarea></div>
       <!-- Spam honeypot: real people never fill this in -->
       <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
