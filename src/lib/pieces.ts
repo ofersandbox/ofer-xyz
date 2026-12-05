@@ -33,3 +33,22 @@ export async function soldPieces() {
 
 export const formatPrice = (usd: number) =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: usd % 1 ? 2 : 0 }).format(usd);
+
+// Units stay on the same line as their numbers (non-breaking spaces).
+// Over 16 oz shows as pounds and ounces: 17.3 → "1 lb 1.3 oz", 32 → "2 lbs".
+const formatWeight = (oz: number) => {
+  if (oz <= 16) return `${oz}\u00a0oz`;
+  const lbs = Math.floor(oz / 16);
+  const rest = Math.round((oz - lbs * 16) * 10) / 10;
+  return `${lbs}\u00a0${lbs === 1 ? 'lb' : 'lbs'}${rest ? ` ${rest}\u00a0oz` : ''}`;
+};
+
+// The sizes and weight a piece has, as one line:
+// 'Height: 5.5", Mouth: 4", Weight: 1 lb 1.3 oz (490 g)'. Empty if none are set.
+export const formatDimensions = (d: Piece['data']) =>
+  [
+    d.height && `Height: ${d.height}"`,
+    d.width && `Width: ${d.width}"`,
+    d.mouth && `Mouth: ${d.mouth}"`,
+    d.weight && `Weight: ${formatWeight(d.weight)} (${Math.round(d.weight * 28.3495)}\u00a0g)`,
+  ].filter(Boolean).join(', ');
