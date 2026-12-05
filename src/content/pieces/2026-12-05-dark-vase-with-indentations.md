@@ -8,4 +8,7 @@ status: available
 category: vases
 shipping: medium
 date: 2026-12-05
+stripeLink: https://buy.stripe.com/test_6oU14mdDT7u30493vKaZi1f
+stripeLinkId: plink_1UjLwNC5LELKHwgtdMk7GEr9
+stripePriceCents: 6200
 ---
