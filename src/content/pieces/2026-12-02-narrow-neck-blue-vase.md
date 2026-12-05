@@ -9,6 +9,7 @@ shipping: medium
 date: 2026-12-01
 height: 8.25
 mouth: 3.5
+weight: 29.8
 stripeLinkId: plink_1Ui2TbC5LELKHwgtWPFViIqt
 stripePriceCents: 3900
 soldDate: 2026-12-02
