@@ -7,7 +7,8 @@ status: available
 category: vases
 shipping: small
 date: 2026-12-01
-dimensions: "Diameter: 2.5\" Height 5.5\""
+height: 5.5
+width: 2.5
 clay: Mixed
 glaze: Layered
 stripeLink: https://buy.stripe.com/test_4gMdR88jzbKj18d9U8aZi0g

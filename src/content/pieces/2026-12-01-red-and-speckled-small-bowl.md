@@ -7,7 +7,8 @@ status: available
 category: bowls
 shipping: medium
 date: 2026-12-01
-dimensions: "Opening: 6.5\" height: 3.75\""
+height: 3.75
+mouth: 6.5
 clay: Speckled with stain
 glaze: Clear
 stripeLinkId: plink_1UiMpiC5LELKHwgt9sF1IJHz

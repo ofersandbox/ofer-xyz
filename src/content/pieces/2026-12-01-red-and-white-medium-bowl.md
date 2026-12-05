@@ -7,7 +7,8 @@ status: available
 category: bowls
 shipping: medium
 date: 2026-12-01
-dimensions: "Opening: 8.5:  height: 4.75\""
+height: 4.75
+mouth: 8.5
 clay: White
 glaze: Clear
 stripeLinkId: plink_1UiMpjC5LELKHwgt41l99PQE

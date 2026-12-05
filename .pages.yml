@@ -67,9 +67,24 @@ content:
         label: Date listed
         type: date
         required: true
-      - name: dimensions
-        label: Dimensions
-        type: string
+      # Size and weight: fill in only the ones you know. The piece page shows
+      # them as one line, e.g. Height: 7", Width: 4.5", Mouth: 3.5", Weight: 14 oz
+      - name: height
+        label: Height (inches)
+        type: number
+        options: { min: 0, step: 0.01 }
+      - name: width
+        label: Width (inches, widest point)
+        type: number
+        options: { min: 0, step: 0.01 }
+      - name: mouth
+        label: Mouth / opening (inches)
+        type: number
+        options: { min: 0, step: 0.01 }
+      - name: weight
+        label: Weight (oz)
+        type: number
+        options: { min: 0, step: 0.01 }
       - name: clay
         label: Clay
         type: string

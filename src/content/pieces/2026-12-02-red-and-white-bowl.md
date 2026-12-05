@@ -7,7 +7,8 @@ status: available
 category: bowls
 shipping: medium
 date: 2026-12-01
-dimensions: "Opening: 9\", Height: 3.5\""
+height: 3.5
+mouth: 9
 glaze: Glossy clear
 stripeLink: https://buy.stripe.com/test_3cI7sK6br5lV3gl2rGaZi0W
 stripeLinkId: plink_1UiMpqC5LELKHwgtBiYKYtZc

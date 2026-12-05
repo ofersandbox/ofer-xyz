@@ -8,7 +8,8 @@ status: available
 category: bowls
 shipping: large
 date: 2026-12-02
-dimensions: "Opening: 11\", Height: 4.25\""
+height: 4.25
+mouth: 11
 stripeLink: https://buy.stripe.com/test_dRm4gy2Zf5lVbMRaYcaZi19
 stripeLinkId: plink_1UiNKcC5LELKHwgtwPNw3ibE
 stripePriceCents: 7500

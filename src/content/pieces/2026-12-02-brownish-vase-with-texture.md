@@ -7,7 +7,8 @@ status: available
 category: vases
 shipping: medium
 date: 2026-12-01
-dimensions: "Mouth: 4.5\" Height: 7\""
+height: 7
+mouth: 4.5
 stripeLink: https://buy.stripe.com/test_7sYdR857n6pZcQV6HWaZi0Q
 stripeLinkId: plink_1UiMpmC5LELKHwgtv6qiq6xN
 stripePriceCents: 5500

@@ -18,8 +18,14 @@ const og = await getImage({ src: d.images[0], width: 1200, format: 'jpg' });
 const related = (await availablePieces())
   .filter((p) => p.id !== piece.id && p.data.category === d.category)
   .slice(0, 4);
+const dimensions = [
+  d.height && `Height: ${d.height}"`,
+  d.width && `Width: ${d.width}"`,
+  d.mouth && `Mouth: ${d.mouth}"`,
+  d.weight && `Weight: ${d.weight} oz`,
+].filter(Boolean).join(', ');
 const details = [
-  ['Dimensions', d.dimensions],
+  ['Dimensions', dimensions],
   ['Clay', d.clay],
   ['Glaze', d.glaze],
   ['Care', d.care],

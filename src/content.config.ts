@@ -19,7 +19,12 @@ const pieces = defineCollection({
       price: z.number().positive().optional(), // USD, e.g. 48
       shipping: z.enum(['small', 'medium', 'large']).default('medium'),
       images: z.array(image()).min(1),
-      dimensions: z.string().optional(), // e.g. '4" tall × 3.5" wide'
+      // Size in inches and weight in ounces; the piece page joins the ones given
+      // into one line, e.g. Height: 7", Width: 4.5", Mouth: 3.5", Weight: 14 oz
+      height: z.number().positive().optional(),
+      width: z.number().positive().optional(),
+      mouth: z.number().positive().optional(),
+      weight: z.number().positive().optional(),
       clay: z.string().optional(),
       glaze: z.string().optional(),
       care: z.string().optional(),

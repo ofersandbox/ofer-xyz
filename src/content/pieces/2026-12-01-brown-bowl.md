@@ -7,7 +7,8 @@ status: available
 category: bowls
 shipping: medium
 date: 2026-12-01
-dimensions: "OpeningL 8.74\" height: 4\""
+height: 4
+mouth: 8.74
 stripeLinkId: plink_1UiMpiC5LELKHwgtCXRuUoTX
 stripePriceCents: 4000
 stripeLink: https://buy.stripe.com/test_6oUdR8fM1g0zbMRaYcaZi0J
