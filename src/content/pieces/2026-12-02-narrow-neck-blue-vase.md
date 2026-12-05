@@ -11,5 +11,4 @@ dimensions: "Mouth: 3.5\", Height: 8.25\""
 stripeLinkId: plink_1Ui2TbC5LELKHwgtWPFViIqt
 stripePriceCents: 3900
 soldDate: 2026-12-02
-soldShowUntil: 2026-12-05
 ---
