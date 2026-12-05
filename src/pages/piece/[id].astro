@@ -18,11 +18,18 @@ const og = await getImage({ src: d.images[0], width: 1200, format: 'jpg' });
 const related = (await availablePieces())
   .filter((p) => p.id !== piece.id && p.data.category === d.category)
   .slice(0, 4);
+// Over 16 oz shows as pounds and ounces: 17.3 → "1 lb 1.3 oz", 32 → "2 lbs".
+const formatWeight = (oz: number) => {
+  if (oz <= 16) return `${oz} oz`;
+  const lbs = Math.floor(oz / 16);
+  const rest = Math.round((oz - lbs * 16) * 10) / 10;
+  return `${lbs} ${lbs === 1 ? 'lb' : 'lbs'}${rest ? ` ${rest} oz` : ''}`;
+};
 const dimensions = [
   d.height && `Height: ${d.height}"`,
   d.width && `Width: ${d.width}"`,
   d.mouth && `Mouth: ${d.mouth}"`,
-  d.weight && `Weight: ${d.weight} oz`,
+  d.weight && `Weight: ${formatWeight(d.weight)}`,
 ].filter(Boolean).join(', ');
 const details = [
   ['Dimensions', dimensions],
