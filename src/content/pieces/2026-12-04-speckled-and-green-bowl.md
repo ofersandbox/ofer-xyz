@@ -3,7 +3,7 @@ title: Speckled and Green Bowl
 images:
   - ../../assets/pieces/PXL_20261204_211238852.jpg
   - ../../assets/pieces/PXL_20261204_211241638.jpg
-price: 45
+price: 50
 status: available
 category: bowls
 shipping: medium

@@ -3,7 +3,7 @@ title: Greenish vase with Carvings
 images:
   - ../../assets/pieces/PXL_20261205_165422246.jpg
   - ../../assets/pieces/greenish vase with carvings 2.jpg
-price: 50
+price: 55
 status: available
 category: vases
 shipping: medium

@@ -3,7 +3,7 @@ title: Greenish Vase with Pattern
 images:
   - ../../assets/pieces/PXL_20261205_213815847.jpg
   - ../../assets/pieces/PXL_20261205_213812974.jpg
-price: 55
+price: 60
 status: available
 category: vases
 shipping: medium
