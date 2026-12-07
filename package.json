@@ -10,7 +10,8 @@
     "images": "node scripts/prepare-images.mjs",
     "stripe:sync": "node scripts/stripe-sync.mjs",
     "live": "zsh scripts/live-preview.sh",
-    "featured": "node scripts/pick-featured.mjs"
+    "featured": "node scripts/pick-featured.mjs",
+    "app:install": "zsh android/install.sh"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",

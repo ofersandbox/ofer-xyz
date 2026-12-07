@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.AddPiece" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFAF7F2</item>
+    </style>
+</resources>

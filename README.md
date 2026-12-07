@@ -8,7 +8,7 @@ The site has no server, no database and no login that could be attacked, and car
 details never touch it.
 
 ```
-You add a piece (Pages CMS or git push)
+You add a piece (Pages CMS, the Add Piece phone app, or git push)
         │
         ▼
 GitHub Action "Sync shop"  ── runs on every push + hourly
@@ -37,6 +37,49 @@ Stripe Tax adds 0.5% per sale. Your domain is a separate cost.
    "Buy" link, and the site redeploys with the piece for sale.
 
 Before the Buy link exists, the piece shows "Checkout is being set up — ask about it".
+
+### Add pieces from your phone (Android app)
+The **Add Piece** app (in `android/`) lets you photograph a pot and publish it in a
+minute. Claude looks at the photos and fills in the title, description, category, box
+size, glaze and estimated height, width and mouth. You check them, type the price (and
+weight, if you've weighed it) and tap **Publish to the shop**. The app saves the piece
+to GitHub as *Available*. From there it's the same as a Pages CMS save: the Sync shop
+Action shrinks the photos and creates the Stripe Buy link, and the site goes live in
+about 5 minutes. Pieces added this way can still be edited in Pages CMS.
+
+**For better measurements**, put a credit card or ruler next to the pot in the *first*
+photo. Claude measures against it (it says what it used and how sure it is). Take the
+other photos without it, then tap one of those to make it the main photo shoppers see.
+Without a card or ruler the sizes are rough guesses, so always check them.
+
+**One-time setup**
+1. *Install the app.* On the phone: *Settings → About phone →* tap *Build number* 7
+   times, then *Settings → System → Developer options →* turn on **USB debugging**. Plug
+   the phone into the Mac, tap **Allow** on the phone, then run:
+   ```bash
+   npm run app:install
+   ```
+   (Or open the `android` folder in Android Studio and press Run.) The app is only on
+   your phone, never in the Play Store.
+2. *Anthropic API key (for the photo fill-in).* At <https://console.anthropic.com>:
+   sign up, add a few dollars of credit under *Billing*, set a monthly spend limit
+   under *Limits*, then *API keys → Create key*. Each piece costs roughly 5¢. Without
+   a key the app still works; you just type everything yourself.
+3. *GitHub token (for publishing).* At <https://github.com/settings/personal-access-tokens/new>:
+   choose **Fine-grained token**, expiration 1 year, *Repository access → Only select
+   repositories →* `ofer-xyz`, and under *Repository permissions* set **Contents → Read
+   and write** (nothing else). Generate it and copy it.
+4. Open **Add Piece → Settings** (⚙), paste both keys, then tap **Save & test GitHub**.
+   It should say *Connected to ofersandbox/ofer-xyz (main).*
+
+The keys are stored only on the phone, encrypted by Android's keystore. They are never
+in this repository. If the phone is lost, delete the token on GitHub and the key on
+console.anthropic.com. When the GitHub token expires, the app will say so: make a new
+one and paste it in.
+
+To check a new piece on your Mac before it goes live, keep `npm run live` running. It
+pulls each new commit, so the piece appears at <http://localhost:4321> (its Buy button
+appears after the Stripe sync, a few minutes later).
 
 ### Add pieces with code instead
 Copy any file in `src/content/pieces/`, put photos in `src/assets/pieces/`, then
@@ -176,13 +219,17 @@ Open <http://localhost:4321>.
 | `stripe.config.json` | Shipping prices, tax, sold message |
 | `scripts/stripe-sync.mjs` | The Stripe automation |
 | `.pages.yml` | Pages CMS dashboard fields |
+| `android/` | The Add Piece phone app (Kotlin) |
 
-Adding a category means editing it in **both** `src/config.ts` and `.pages.yml`.
+Adding a category means editing it in `src/config.ts`, `.pages.yml` **and**
+`android/app/src/main/java/studio/oferceramics/addpiece/Piece.kt`.
 
 ## Security notes
 - Payments, card data and buyer addresses live only in Stripe.
 - The only secret is a restricted Stripe key stored in GitHub's encrypted secrets.
   Never commit it. `.env` files are git-ignored.
+- The phone app's Anthropic key and GitHub token live only on the phone (encrypted).
+  The GitHub token can only change this one repository's files.
 - Keep two-factor authentication on for GitHub, Stripe, Cloudflare and your domain
   registrar. Those accounts are the real "keys to the shop".
 - Photos have their EXIF metadata (including GPS location) removed automatically.
