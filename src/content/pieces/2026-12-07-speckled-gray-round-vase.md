@@ -13,5 +13,8 @@ width: 5.25
 mouth: 3.75
 weight: 23.7
 glaze: Speckled gray-tan with blue and brown accents
+stripeLink: https://buy.stripe.com/test_4gM14m43j6pZcQVgiwaZi1q
+stripeLinkId: plink_1Uk9JyC5LELKHwgtob1vescL
+stripePriceCents: 5500
 ---
 A rounded, belly-shaped vase with a short neck and a gently flared rim. The glossy glaze shifts between warm gray, tan and soft blue, with fine dark speckles, a thin brown band at the shoulder and a brown rim. Good for a full bunch of flowers or dried stems, or simply on its own on a shelf.
