@@ -6,7 +6,37 @@ import { SITE } from '../../config';
   <section class="wrap section narrow">
     <p class="eyebrow">Contact</p>
     <h1>Sorry, that didn't go through</h1>
-    <p class="lede">Please check that your name, email and message are filled in, then <a href="/contact/">try again</a> in a minute.</p>
+    <p class="lede" id="why">Please check that your name, email and message are filled in, then <a href="/contact/">try again</a> in a minute.</p>
     <p class="muted">If it still doesn't work, email me directly at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <p class="muted small" id="code" hidden></p>
   </section>
 </Base>
+<script>
+  // The form handler adds ?r=<reason>. Show a clearer hint, plus the short
+  // code so a visitor can pass it on if they report the problem.
+  const HINTS: Record<string, string> = {
+    email: "That email address doesn't look complete. Please check it (for example name@example.com) and try again.",
+    name: 'Please fill in your name (up to 100 characters) and try again.',
+    message: 'Please write a message (up to 5,000 characters) and try again.',
+    subject: 'The "About" line is too long. Please shorten it and try again.',
+    busy: 'Too many messages were sent from your connection in the last minute. Please wait a minute and try again.',
+    origin: "Your browser didn't say the message came from this site, so it was blocked. Please try again from the Contact page, or in another browser.",
+    server: "The message couldn't be delivered because of a problem on my side. Please try again later.",
+  };
+  const r = new URLSearchParams(location.search).get('r') ?? '';
+  const why = document.getElementById('why');
+  const code = document.getElementById('code');
+  if (/^[a-z]{1,20}$/.test(r)) {
+    if (HINTS[r] && why) {
+      why.textContent = HINTS[r] + ' ';
+      const a = document.createElement('a');
+      a.href = '/contact/';
+      a.textContent = 'Back to the form';
+      why.append(a);
+    }
+    if (code) { code.textContent = `Error code: ${r}`; code.hidden = false; }
+  }
+</script>
+<style>
+  .small { font-size: 0.85rem; }
+</style>

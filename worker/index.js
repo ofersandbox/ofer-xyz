@@ -27,25 +27,45 @@ export default {
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { ...SECURITY_HEADERS, Allow: 'POST' } });
 
     const back = (page) => Response.redirect(new URL(page, url.origin).toString(), 303);
+    // Turn a message away: log only the reason code (never what was typed) and
+    // show the visitor the "didn't go through" page with that code on it.
+    const refuse = (reason) => {
+      console.log('contact: refused:', reason);
+      return back(`/contact/problem/?r=${reason}`);
+    };
 
-    // Same-site posts only. Local testing (wrangler dev) is allowed on localhost.
+    // Same-site posts only. Most browsers say where a post came from in the
+    // Origin header; some (privacy settings, extensions, in-app browsers) send
+    // none or "null", so then accept the browser's Sec-Fetch-Site or Referer.
+    // Local testing (wrangler dev) is allowed on localhost.
     const origin = request.headers.get('Origin');
     const local = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
-    if (!local && !SITE_ORIGINS.includes(origin)) return new Response('Forbidden', { status: 403, headers: SECURITY_HEADERS });
+    const noOrigin = !origin || origin === 'null';
+    const referer = request.headers.get('Referer') ?? '';
+    const fromSite =
+      SITE_ORIGINS.includes(origin) ||
+      (noOrigin && (request.headers.get('Sec-Fetch-Site') === 'same-origin' || SITE_ORIGINS.some((o) => referer.startsWith(o + '/'))));
+    if (!local && !fromSite) {
+      if (!noOrigin) {
+        console.log('contact: refused: other site');
+        return new Response('Forbidden', { status: 403, headers: SECURITY_HEADERS });
+      }
+      return refuse('origin');
+    }
 
     // A few messages per minute per visitor is plenty for a person.
     if (env.CONTACT_LIMITER) {
       const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
       const { success } = await env.CONTACT_LIMITER.limit({ key: ip });
-      if (!success) return back('/contact/problem/?r=busy');
+      if (!success) return refuse('busy');
     }
 
     const type = request.headers.get('Content-Type') ?? '';
-    if (!/^(application\/x-www-form-urlencoded|multipart\/form-data)/i.test(type)) return back('/contact/problem/?r=invalid');
-    if (Number(request.headers.get('Content-Length') ?? 0) > 20000) return back('/contact/problem/?r=invalid');
+    if (!/^(application\/x-www-form-urlencoded|multipart\/form-data)/i.test(type)) return refuse('type');
+    if (Number(request.headers.get('Content-Length') ?? 0) > 20000) return refuse('size');
 
     let form;
-    try { form = await request.formData(); } catch { return back('/contact/problem/?r=invalid'); }
+    try { form = await request.formData(); } catch { return refuse('form'); }
     const field = (k) => String(form.get(k) ?? '').trim();
 
     // Honeypot: people never see this field. Pretend it worked so bots move on.
@@ -55,12 +75,10 @@ export default {
     const email = field('email');
     const subject = oneLine(field('subject'));
     const message = field('message');
-    const valid =
-      name && name.length <= LIMITS.name &&
-      email.length <= LIMITS.email && EMAIL_RE.test(email) &&
-      subject.length <= LIMITS.subject &&
-      message && message.length <= LIMITS.message;
-    if (!valid) return back('/contact/problem/?r=invalid');
+    if (!name || name.length > LIMITS.name) return refuse('name');
+    if (email.length > LIMITS.email || !EMAIL_RE.test(email)) return refuse('email');
+    if (subject.length > LIMITS.subject) return refuse('subject');
+    if (!message || message.length > LIMITS.message) return refuse('message');
 
     if (!env.CONTACT_INBOX || !env.CONTACT_EMAIL) {
       console.error('contact: CONTACT_INBOX variable or CONTACT_EMAIL binding missing');
