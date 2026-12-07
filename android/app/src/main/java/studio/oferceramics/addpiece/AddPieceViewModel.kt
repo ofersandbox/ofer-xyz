@@ -15,7 +15,7 @@ import java.time.LocalDate
 sealed interface PublishState {
     data object Idle : PublishState
     data class Working(val step: String) : PublishState
-    data class Done(val slug: String, val commitUrl: String) : PublishState
+    data class Done(val slug: String, val commitUrl: String, val savedToPhone: Int = 0) : PublishState
     data class Failed(val message: String) : PublishState
 }
 
@@ -133,7 +133,9 @@ class AddPieceViewModel(app: Application) : AndroidViewModel(app) {
                     val url = gh.publish(payload, "Add piece: ${d.title.trim()} (via Add Piece app)") {
                         publish = PublishState.Working(it)
                     }
-                    PublishState.Done(slug, url)
+                    // Keep the full-quality camera originals on the phone (and so in Google Photos backup).
+                    val saved = PhoneGallery.saveShopPhotos(ctx, pics, slug)
+                    PublishState.Done(slug, url, saved)
                 }
             } catch (e: Exception) {
                 PublishState.Failed(e.message ?: "Publishing failed.")

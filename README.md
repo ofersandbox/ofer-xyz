@@ -55,6 +55,14 @@ looking down with the tape across the rim (for the opening). Measuring photos ar
 sent to Claude; they are never put on the site. The **shop photos** are taken separately, with just the pot. Without a measuring
 photo the sizes are rough guesses, so always check them.
 
+**Photos on the phone.** When you publish, the shop photos you took with the app's camera
+are also saved, full size, to an **Ofer Ceramics** folder on the phone (photos picked from
+the gallery are already there, so they aren't copied). To have them upload to Google
+Photos, turn on backup for that folder once: in Google Photos tap **Collections → On this
+device → Ofer Ceramics** and switch on **Backup** (the folder appears after the first
+publish). To put them in your *Ofer Ceramics* album, select them in Google Photos and tap
+**Add to album**. (Google doesn't let apps add to albums you made.)
+
 **One-time setup**
 1. *Install the app.* On the phone: *Settings → About phone →* tap *Build number* 7
    times, then *Settings → System → Developer options →* turn on **USB debugging**. Plug

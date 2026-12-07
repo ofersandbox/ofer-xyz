@@ -191,7 +191,14 @@ fun AddPieceScreen(vm: AddPieceViewModel, openSettings: () -> Unit) {
             onDismissRequest = {},
             title = { Text("Published 🎉") },
             text = {
-                Text("Saved to GitHub. In about 5 minutes it will be on the site at\nofer-ceramics.studio/piece/${p.slug}/ with its Buy button.")
+                Text(
+                    "Saved to GitHub. In about 5 minutes it will be on the site at\nofer-ceramics.studio/piece/${p.slug}/ with its Buy button." +
+                        when (p.savedToPhone) {
+                            0 -> ""
+                            1 -> "\n\nThe photo was also saved to the \"${PhoneGallery.FOLDER}\" folder on this phone."
+                            else -> "\n\n${p.savedToPhone} photos were also saved to the \"${PhoneGallery.FOLDER}\" folder on this phone."
+                        }
+                )
             },
             confirmButton = { TextButton(onClick = vm::startOver) { Text("Add another") } },
             dismissButton = {
