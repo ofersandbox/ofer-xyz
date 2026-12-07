@@ -41,19 +41,21 @@ class AnalyzeException(message: String) : Exception(message)
 class PotAnalyzer(private val apiKey: String) {
 
     /**
-     * [measuring] is an optional photo with a tape measure, ruler or card next to
-     * the pot: it is only used here for sizes and is never published. [shop] are
-     * the photos shoppers will see, main one first.
+     * [measuring] are optional photos with a tape measure, ruler or card next to
+     * the pot (e.g. one from the side, one from above): they are only used here
+     * for sizes and are never published. [shop] are the photos shoppers will see,
+     * main one first.
      */
-    fun analyze(measuring: ByteArray?, shop: List<ByteArray>): Suggestion {
-        require(measuring != null || shop.isNotEmpty())
+    fun analyze(measuring: List<ByteArray>, shop: List<ByteArray>): Suggestion {
+        require(measuring.isNotEmpty() || shop.isNotEmpty())
         val client = AnthropicOkHttpClient.builder()
             .apiKey(apiKey)
             .timeout(Duration.ofSeconds(120))
             .build()
         try {
-            val shopSent = shop.take(if (measuring != null) MAX_PHOTOS - 1 else MAX_PHOTOS)
-            val photos = listOfNotNull(measuring) + shopSent
+            val measuringSent = measuring.take(MAX_MEASURING)
+            val shopSent = shop.take(if (measuringSent.isNotEmpty()) MAX_SHOP_WITH_MEASURING else MAX_SHOP)
+            val photos = measuringSent + shopSent
             val content = photos.map { bytes ->
                 ContentBlockParam.ofImage(
                     ImageBlockParam.builder()
@@ -67,7 +69,7 @@ class PotAnalyzer(private val apiKey: String) {
                 )
             } + ContentBlockParam.ofText(
                 TextBlockParam.builder()
-                    .text(describePhotos(measuring != null, shopSent.size))
+                    .text(describePhotos(measuringSent.size, shopSent.size))
                     .build()
             )
 
@@ -108,12 +110,20 @@ class PotAnalyzer(private val apiKey: String) {
 
     companion object {
         const val MODEL = "claude-opus-5-5"
-        const val MAX_PHOTOS = 3
+        const val MAX_MEASURING = 4
+        const val MAX_SHOP = 3
+        const val MAX_SHOP_WITH_MEASURING = 2
 
-        fun describePhotos(hasMeasuring: Boolean, shopCount: Int): String = buildString {
-            if (hasMeasuring) {
-                append("The first photo is a measuring photo: the piece next to a tape measure, ruler or card. ")
-                append("Use it for the sizes. It will not be shown in the shop. ")
+        fun describePhotos(measuringCount: Int, shopCount: Int): String = buildString {
+            if (measuringCount > 0) {
+                if (measuringCount == 1) {
+                    append("The first photo is a measuring photo: the piece next to a tape measure, ruler or card. ")
+                    append("Use it for the sizes. It will not be shown in the shop. ")
+                } else {
+                    append("The first $measuringCount photos are measuring photos of the same piece next to a tape measure, ")
+                    append("ruler or card, taken from different angles. Measure each size in the photo that shows it best, ")
+                    append("and check the photos against each other. They will not be shown in the shop. ")
+                }
                 if (shopCount > 0) append("The other ${if (shopCount == 1) "photo is the shop photo" else "$shopCount photos are the shop photos"} of the same piece. ")
             } else {
                 append(if (shopCount == 1) "Here is the photo of the piece. " else "Here are $shopCount photos of the same piece; the first is the main photo. ")
@@ -196,6 +206,12 @@ class PotAnalyzer(private val apiKey: String) {
             reference, estimate from the proportions and typical sizes of such pieces, set
             scale_reference to "none" and size_confidence to "low". Use null for a size you can't see
             at all.
+            With an upright tape or ruler right beside the pot, read the height where the rim lines up
+            with it. Allow for perspective: a reference nearer or farther from the camera than the pot
+            looks bigger or smaller, and a photo taken from above makes the height look shorter. With
+            several measuring photos, take height from a side view at the pot's level and mouth and
+            width from a view looking down or a tape laid across the rim; if the photos disagree, trust
+            the one with the least perspective.
 
             glaze: a short color description such as "Blue", "Speckled white" or "Tenmoku brown";
             null if unsure.

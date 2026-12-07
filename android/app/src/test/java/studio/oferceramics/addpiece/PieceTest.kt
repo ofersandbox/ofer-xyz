@@ -82,12 +82,14 @@ class PieceTest {
     }
 
     @Test fun tellsClaudeWhichPhotoIsForMeasuring() {
-        val both = PotAnalyzer.describePhotos(hasMeasuring = true, shopCount = 2)
-        assertTrue(both.startsWith("The first photo is a measuring photo"))
-        assertTrue("2 photos are the shop photos" in both)
-        assertTrue("other photo is the shop photo" in PotAnalyzer.describePhotos(true, 1))
-        assertFalse("shop photo" in PotAnalyzer.describePhotos(true, 0))
-        assertFalse("measuring" in PotAnalyzer.describePhotos(false, 3))
+        val one = PotAnalyzer.describePhotos(measuringCount = 1, shopCount = 2)
+        assertTrue(one.startsWith("The first photo is a measuring photo"))
+        assertTrue("2 photos are the shop photos" in one)
+        val three = PotAnalyzer.describePhotos(3, 1)
+        assertTrue(three.startsWith("The first 3 photos are measuring photos"))
+        assertTrue("other photo is the shop photo" in three)
+        assertFalse("shop photo" in PotAnalyzer.describePhotos(2, 0))
+        assertFalse("measuring" in PotAnalyzer.describePhotos(0, 3))
     }
 
     @Test fun publishesOneCommitAndRetriesWhenBranchMoved() {

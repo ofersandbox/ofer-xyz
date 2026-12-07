@@ -49,8 +49,10 @@ about 5 minutes. Pieces added this way can still be edited in Pages CMS.
 
 **For better measurements**, tap **Take measuring photo** and photograph the pot next to
 a tape measure, ruler or credit card. Claude measures against it (it says what it used
-and how sure it is). The measuring photo is only sent to Claude; it is never put on the
-site. The **shop photos** are taken separately, with just the pot. Without a measuring
+and how sure it is). For more accurate sizes add up to 4 measuring photos, for example
+one from the side at the pot's level with the tape standing upright (for height) and one
+looking down with the tape across the rim (for the opening). Measuring photos are only
+sent to Claude; they are never put on the site. The **shop photos** are taken separately, with just the pot. Without a measuring
 photo the sizes are rough guesses, so always check them.
 
 **One-time setup**

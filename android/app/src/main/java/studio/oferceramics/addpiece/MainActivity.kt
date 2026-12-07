@@ -72,11 +72,11 @@ fun AddPieceScreen(vm: AddPieceViewModel, openSettings: () -> Unit) {
     var pendingCameraUri by rememberSaveable { mutableStateOf<Uri?>(null) }
     var cameraForMeasuring by rememberSaveable { mutableStateOf(false) }
     val takePicture = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
-        pendingCameraUri?.let { if (ok) { if (cameraForMeasuring) vm.setMeasuring(it) else vm.addPhotos(listOf(it)) } }
+        pendingCameraUri?.let { if (ok) { if (cameraForMeasuring) vm.addMeasuring(listOf(it)) else vm.addPhotos(listOf(it)) } }
         pendingCameraUri = null
     }
     val pickPhotos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(8)) { vm.addPhotos(it) }
-    val pickMeasuring = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let(vm::setMeasuring) }
+    val pickMeasuring = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(PotAnalyzer.MAX_MEASURING)) { vm.addMeasuring(it) }
     val imagesOnly = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
 
     fun launchCamera(measuring: Boolean) {
@@ -103,23 +103,27 @@ fun AddPieceScreen(vm: AddPieceViewModel, openSettings: () -> Unit) {
         ) {
             if (!vm.settings.canAnalyze) Notice("Add an Anthropic API key in Settings to fill in the details from the photo. You can still type them yourself.")
 
-            Text("📏 Measuring photo", fontWeight = FontWeight.SemiBold)
+            Text("📏 Measuring photos", fontWeight = FontWeight.SemiBold)
             Text(
                 "Optional. The pot next to a tape measure, ruler or credit card, so the sizes can be measured. " +
-                    "It is never put on the site.",
+                    "For better accuracy add up to ${PotAnalyzer.MAX_MEASURING}: one from the side at the pot's level " +
+                    "for height, one looking down with the tape across the rim for the opening. Never put on the site.",
                 style = MaterialTheme.typography.bodySmall,
             )
-            vm.measuringPhoto?.let { uri ->
-                Box(Modifier.size(104.dp).clip(RoundedCornerShape(8.dp)).border(1.dp, Color.LightGray, RoundedCornerShape(8.dp))) {
-                    Thumbnail(uri)
-                    RemoveButton("Remove measuring photo", Modifier.align(Alignment.TopEnd)) { vm.clearMeasuring() }
+            if (vm.measuringPhotos.isNotEmpty()) LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(vm.measuringPhotos, key = { it.toString() }) { uri ->
+                    Box(Modifier.size(104.dp).clip(RoundedCornerShape(8.dp)).border(1.dp, Color.LightGray, RoundedCornerShape(8.dp))) {
+                        Thumbnail(uri)
+                        RemoveButton("Remove measuring photo", Modifier.align(Alignment.TopEnd)) { vm.removeMeasuring(uri) }
+                    }
                 }
             }
+            val roomForMore = vm.measuringPhotos.size < PotAnalyzer.MAX_MEASURING
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { launchCamera(measuring = true) }) {
-                    Text(if (vm.measuringPhoto == null) "Take measuring photo" else "Retake")
+                OutlinedButton(onClick = { launchCamera(measuring = true) }, enabled = roomForMore) {
+                    Text(if (vm.measuringPhotos.isEmpty()) "Take measuring photo" else "Add another")
                 }
-                TextButton(onClick = { pickMeasuring.launch(imagesOnly) }) { Text("From gallery") }
+                TextButton(onClick = { pickMeasuring.launch(imagesOnly) }, enabled = roomForMore) { Text("From gallery") }
             }
 
             HorizontalDivider()
@@ -131,7 +135,7 @@ fun AddPieceScreen(vm: AddPieceViewModel, openSettings: () -> Unit) {
                 OutlinedButton(onClick = { pickPhotos.launch(imagesOnly) }) { Text("From gallery") }
             }
 
-            if ((vm.photos.isNotEmpty() || vm.measuringPhoto != null) && vm.settings.canAnalyze) {
+            if ((vm.photos.isNotEmpty() || vm.measuringPhotos.isNotEmpty()) && vm.settings.canAnalyze) {
                 OutlinedButton(onClick = vm::analyze, enabled = !vm.analyzing) {
                     Text(if (vm.analyzing) "Looking at the photo…" else "✨ Fill in from photos")
                 }

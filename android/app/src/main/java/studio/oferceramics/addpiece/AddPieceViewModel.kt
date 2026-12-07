@@ -24,7 +24,7 @@ class AddPieceViewModel(app: Application) : AndroidViewModel(app) {
 
     var settings by mutableStateOf(store.load()); private set
     var photos by mutableStateOf(listOf<Uri>()); private set          // shop photos: published
-    var measuringPhoto by mutableStateOf<Uri?>(null); private set     // with tape/card: Claude only, never published
+    var measuringPhotos by mutableStateOf(listOf<Uri>()); private set // with tape/card: Claude only, never published
     var draft by mutableStateOf(PieceDraft()); private set
 
     var analyzing by mutableStateOf(false); private set
@@ -39,7 +39,7 @@ class AddPieceViewModel(app: Application) : AndroidViewModel(app) {
 
     fun addPhotos(uris: List<Uri>) {
         if (uris.isEmpty()) return
-        val hadNone = photos.isEmpty() && measuringPhoto == null
+        val hadNone = photos.isEmpty() && measuringPhotos.isEmpty()
         photos = (photos + uris).distinct()
         // First photo in and nothing typed yet: fill the form in straight away.
         if (hadNone && draft.title.isBlank() && settings.canAnalyze) analyze()
@@ -48,28 +48,34 @@ class AddPieceViewModel(app: Application) : AndroidViewModel(app) {
     fun removePhoto(uri: Uri) { photos = photos - uri }
     fun makeMain(uri: Uri) { photos = listOf(uri) + (photos - uri) }
 
-    fun setMeasuring(uri: Uri) {
-        measuringPhoto = uri
-        // The sizes come from this photo, so read it straight away. If the form is
-        // already filled in, only the sizes are updated so nothing typed is lost.
-        if (settings.canAnalyze) analyze(sizesOnly = draft.title.isNotBlank())
+    fun addMeasuring(uris: List<Uri>) {
+        val added = (measuringPhotos + uris).distinct().take(PotAnalyzer.MAX_MEASURING)
+        if (added == measuringPhotos) return
+        measuringPhotos = added
+        // The sizes come from these photos, so read them straight away. If the form
+        // is already filled in, only the sizes are updated so nothing typed is lost.
+        if (!settings.canAnalyze) return
+        if (analyzing) rerunSizes = true   // a photo came in mid-read: measure again with all of them
+        else analyze(sizesOnly = draft.title.isNotBlank())
     }
 
-    fun clearMeasuring() { measuringPhoto = null }
+    fun removeMeasuring(uri: Uri) { measuringPhotos = measuringPhotos - uri }
+
+    private var rerunSizes = false
 
     fun analyze() = analyze(sizesOnly = false)
 
     private fun analyze(sizesOnly: Boolean) {
-        if ((photos.isEmpty() && measuringPhoto == null) || analyzing) return
+        if ((photos.isEmpty() && measuringPhotos.isEmpty()) || analyzing) return
         analyzing = true; analyzeError = null; analyzeNote = null
         val ctx = getApplication<Application>()
-        val measuring = measuringPhoto
-        val shop = photos.take(PotAnalyzer.MAX_PHOTOS)
+        val measuring = measuringPhotos.take(PotAnalyzer.MAX_MEASURING)
+        val shop = photos.take(PotAnalyzer.MAX_SHOP)
         viewModelScope.launch {
             try {
                 val s = withContext(Dispatchers.IO) {
                     fun prep(u: Uri) = PhotoPrep.jpeg(ctx, u, PhotoPrep.CLAUDE_MAX, quality = 85)
-                    PotAnalyzer(settings.anthropicKey).analyze(measuring?.let(::prep), shop.map(::prep))
+                    PotAnalyzer(settings.anthropicKey).analyze(measuring.map(::prep), shop.map(::prep))
                 }
                 fun fmt(x: Double?) = x?.let { PieceWriter.number(it.toString()) } ?: ""
                 // Fill in Claude's suggestions, but keep anything the price/weight/clay/care fields already have.
@@ -91,6 +97,7 @@ class AddPieceViewModel(app: Application) : AndroidViewModel(app) {
                 analyzeError = e.message ?: "Something went wrong reading the photo."
             } finally {
                 analyzing = false
+                if (rerunSizes) { rerunSizes = false; analyze(sizesOnly = draft.title.isNotBlank()) }
             }
         }
     }
@@ -137,7 +144,7 @@ class AddPieceViewModel(app: Application) : AndroidViewModel(app) {
     fun dismissPublishMessage() { if (publish !is PublishState.Working) publish = PublishState.Idle }
 
     fun startOver() {
-        photos = emptyList(); measuringPhoto = null
+        photos = emptyList(); measuringPhotos = emptyList(); rerunSizes = false
         draft = PieceDraft(date = LocalDate.now())
         analyzeNote = null; analyzeError = null; publish = PublishState.Idle
     }
