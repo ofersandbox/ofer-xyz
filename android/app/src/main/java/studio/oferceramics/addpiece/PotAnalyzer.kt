@@ -40,14 +40,21 @@ class AnalyzeException(message: String) : Exception(message)
  */
 class PotAnalyzer(private val apiKey: String) {
 
-    fun analyze(jpegPhotos: List<ByteArray>): Suggestion {
-        require(jpegPhotos.isNotEmpty())
+    /**
+     * [measuring] is an optional photo with a tape measure, ruler or card next to
+     * the pot: it is only used here for sizes and is never published. [shop] are
+     * the photos shoppers will see, main one first.
+     */
+    fun analyze(measuring: ByteArray?, shop: List<ByteArray>): Suggestion {
+        require(measuring != null || shop.isNotEmpty())
         val client = AnthropicOkHttpClient.builder()
             .apiKey(apiKey)
             .timeout(Duration.ofSeconds(120))
             .build()
         try {
-            val content = jpegPhotos.take(MAX_PHOTOS).map { bytes ->
+            val shopSent = shop.take(if (measuring != null) MAX_PHOTOS - 1 else MAX_PHOTOS)
+            val photos = listOfNotNull(measuring) + shopSent
+            val content = photos.map { bytes ->
                 ContentBlockParam.ofImage(
                     ImageBlockParam.builder()
                         .source(
@@ -60,10 +67,7 @@ class PotAnalyzer(private val apiKey: String) {
                 )
             } + ContentBlockParam.ofText(
                 TextBlockParam.builder()
-                    .text(
-                        if (jpegPhotos.size == 1) "Here is the photo of the piece. Fill in the listing."
-                        else "Here are ${minOf(jpegPhotos.size, MAX_PHOTOS)} photos of the same piece; the first is the main photo. Fill in the listing."
-                    )
+                    .text(describePhotos(measuring != null, shopSent.size))
                     .build()
             )
 
@@ -105,6 +109,17 @@ class PotAnalyzer(private val apiKey: String) {
     companion object {
         const val MODEL = "claude-opus-5-5"
         const val MAX_PHOTOS = 3
+
+        fun describePhotos(hasMeasuring: Boolean, shopCount: Int): String = buildString {
+            if (hasMeasuring) {
+                append("The first photo is a measuring photo: the piece next to a tape measure, ruler or card. ")
+                append("Use it for the sizes. It will not be shown in the shop. ")
+                if (shopCount > 0) append("The other ${if (shopCount == 1) "photo is the shop photo" else "$shopCount photos are the shop photos"} of the same piece. ")
+            } else {
+                append(if (shopCount == 1) "Here is the photo of the piece. " else "Here are $shopCount photos of the same piece; the first is the main photo. ")
+            }
+            append("Fill in the listing.")
+        }
 
         fun parse(json: String): Suggestion {
             val o = try { JSONObject(json) } catch (e: Exception) {
@@ -164,7 +179,7 @@ class PotAnalyzer(private val apiKey: String) {
 
             description: 1 to 3 short, plain sentences a buyer would find useful: the form, the glaze
             colors and texture, any carving or pattern, and what it's good for. Warm but not salesy.
-            Describe only the piece; never mention the background, a hand, or a ruler or card.
+            Describe only the piece; never mention the background, a hand, or a tape measure, ruler or card.
 
             category: the closest fit. shipping: "small" for mugs, cups and bud vases under about 5
             inches; "large" for bowls wider than about 10 inches or vases taller than about 10 inches;
@@ -176,8 +191,8 @@ class PotAnalyzer(private val apiKey: String) {
             - width_in: the diameter at the widest point. Use null when the widest point is the rim
               (as for most bowls, plates and straight cups), so it isn't repeated.
             Measure against a reference object if one is in a photo: a credit card is 3.37 x 2.125
-            inches, a US quarter is 0.955 inches across, or read a ruler or tape. Name what you used in
-            scale_reference (e.g. "credit card"), and set size_confidence to "high" or "medium". With no
+            inches, a US quarter is 0.955 inches across, or read a ruler or tape measure. Name what you
+            used in scale_reference (e.g. "tape measure"), and set size_confidence to "high" or "medium". With no
             reference, estimate from the proportions and typical sizes of such pieces, set
             scale_reference to "none" and size_confidence to "low". Use null for a size you can't see
             at all.

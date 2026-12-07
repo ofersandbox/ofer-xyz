@@ -57,7 +57,7 @@ object PieceWriter {
 
     /** Problems that stop publishing, in plain words. Empty = OK. */
     fun problems(d: PieceDraft, photoCount: Int): List<String> = buildList {
-        if (photoCount == 0) add("Add at least one photo.")
+        if (photoCount == 0) add("Add at least one shop photo (the measuring photo isn't published).")
         if (d.title.isBlank()) add("Give the piece a title.")
         if (CATEGORIES.none { it.first == d.category }) add("Pick a category.")
         val price = d.price.trim().toDoubleOrNull()

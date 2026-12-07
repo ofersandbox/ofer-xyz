@@ -70,17 +70,21 @@ class MainActivity : ComponentActivity() {
 fun AddPieceScreen(vm: AddPieceViewModel, openSettings: () -> Unit) {
     val context = LocalContext.current
     var pendingCameraUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+    var cameraForMeasuring by rememberSaveable { mutableStateOf(false) }
     val takePicture = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
-        pendingCameraUri?.let { if (ok) vm.addPhotos(listOf(it)) }
+        pendingCameraUri?.let { if (ok) { if (cameraForMeasuring) vm.setMeasuring(it) else vm.addPhotos(listOf(it)) } }
         pendingCameraUri = null
     }
     val pickPhotos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(8)) { vm.addPhotos(it) }
+    val pickMeasuring = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let(vm::setMeasuring) }
+    val imagesOnly = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
 
-    fun launchCamera() {
+    fun launchCamera(measuring: Boolean) {
         val dir = File(context.cacheDir, "photos").apply { mkdirs() }
         val file = File(dir, "pot-${System.currentTimeMillis()}.jpg")
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
         pendingCameraUri = uri
+        cameraForMeasuring = measuring
         takePicture.launch(uri)
     }
 
@@ -99,19 +103,35 @@ fun AddPieceScreen(vm: AddPieceViewModel, openSettings: () -> Unit) {
         ) {
             if (!vm.settings.canAnalyze) Notice("Add an Anthropic API key in Settings to fill in the details from the photo. You can still type them yourself.")
 
-            Text("Photos", fontWeight = FontWeight.SemiBold)
+            Text("📏 Measuring photo", fontWeight = FontWeight.SemiBold)
             Text(
-                "Tip: put a credit card or ruler next to the pot in the first photo so the sizes can be measured. " +
-                    "Take the other photos without it; they're the ones shoppers see.",
+                "Optional. The pot next to a tape measure, ruler or credit card, so the sizes can be measured. " +
+                    "It is never put on the site.",
                 style = MaterialTheme.typography.bodySmall,
             )
-            if (vm.photos.isNotEmpty()) PhotoStrip(vm.photos, onRemove = vm::removePhoto, onMakeMain = vm::makeMain)
+            vm.measuringPhoto?.let { uri ->
+                Box(Modifier.size(104.dp).clip(RoundedCornerShape(8.dp)).border(1.dp, Color.LightGray, RoundedCornerShape(8.dp))) {
+                    Thumbnail(uri)
+                    RemoveButton("Remove measuring photo", Modifier.align(Alignment.TopEnd)) { vm.clearMeasuring() }
+                }
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = ::launchCamera) { Text("Take photo") }
-                OutlinedButton(onClick = { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) { Text("From gallery") }
+                OutlinedButton(onClick = { launchCamera(measuring = true) }) {
+                    Text(if (vm.measuringPhoto == null) "Take measuring photo" else "Retake")
+                }
+                TextButton(onClick = { pickMeasuring.launch(imagesOnly) }) { Text("From gallery") }
             }
 
-            if (vm.photos.isNotEmpty() && vm.settings.canAnalyze) {
+            HorizontalDivider()
+            Text("Shop photos", fontWeight = FontWeight.SemiBold)
+            Text("Just the pot — these are what shoppers see.", style = MaterialTheme.typography.bodySmall)
+            if (vm.photos.isNotEmpty()) PhotoStrip(vm.photos, onRemove = vm::removePhoto, onMakeMain = vm::makeMain)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { launchCamera(measuring = false) }) { Text("Take photo") }
+                OutlinedButton(onClick = { pickPhotos.launch(imagesOnly) }) { Text("From gallery") }
+            }
+
+            if ((vm.photos.isNotEmpty() || vm.measuringPhoto != null) && vm.settings.canAnalyze) {
                 OutlinedButton(onClick = vm::analyze, enabled = !vm.analyzing) {
                     Text(if (vm.analyzing) "Looking at the photo…" else "✨ Fill in from photos")
                 }
@@ -200,16 +220,20 @@ private fun PhotoStrip(photos: List<Uri>, onRemove: (Uri) -> Unit, onMakeMain: (
                     modifier = Modifier.align(Alignment.BottomStart).padding(4.dp)
                         .background(Clay, RoundedCornerShape(4.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
                 )
-                IconButton(onClick = { onRemove(uri) }, modifier = Modifier.align(Alignment.TopEnd)) {
-                    Box(Modifier.size(26.dp).background(Color(0x99000000), CircleShape), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Filled.Close, "Remove photo", tint = Color.White, modifier = Modifier.size(18.dp))
-                    }
-                }
+                RemoveButton("Remove photo", Modifier.align(Alignment.TopEnd)) { onRemove(uri) }
             }
         }
     }
     Text("Tap a photo to make it the main one.", style = MaterialTheme.typography.bodySmall)
 }
+
+@Composable
+private fun RemoveButton(label: String, modifier: Modifier, onClick: () -> Unit) =
+    IconButton(onClick = onClick, modifier = modifier) {
+        Box(Modifier.size(26.dp).background(Color(0x99000000), CircleShape), contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.Close, label, tint = Color.White, modifier = Modifier.size(18.dp))
+        }
+    }
 
 @Composable
 private fun Thumbnail(uri: Uri) {

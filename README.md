@@ -47,10 +47,11 @@ to GitHub as *Available*. From there it's the same as a Pages CMS save: the Sync
 Action shrinks the photos and creates the Stripe Buy link, and the site goes live in
 about 5 minutes. Pieces added this way can still be edited in Pages CMS.
 
-**For better measurements**, put a credit card or ruler next to the pot in the *first*
-photo. Claude measures against it (it says what it used and how sure it is). Take the
-other photos without it, then tap one of those to make it the main photo shoppers see.
-Without a card or ruler the sizes are rough guesses, so always check them.
+**For better measurements**, tap **Take measuring photo** and photograph the pot next to
+a tape measure, ruler or credit card. Claude measures against it (it says what it used
+and how sure it is). The measuring photo is only sent to Claude; it is never put on the
+site. The **shop photos** are taken separately, with just the pot. Without a measuring
+photo the sizes are rough guesses, so always check them.
 
 **One-time setup**
 1. *Install the app.* On the phone: *Settings → About phone →* tap *Build number* 7

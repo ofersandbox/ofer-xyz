@@ -6,6 +6,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -60,7 +61,7 @@ class PieceTest {
     }
 
     @Test fun validation() {
-        assertEquals(listOf("Add at least one photo.", "Give the piece a title.", "Pick a category.", "Enter a price (in dollars)."),
+        assertEquals(listOf("Add at least one shop photo (the measuring photo isn't published).", "Give the piece a title.", "Pick a category.", "Enter a price (in dollars)."),
             PieceWriter.problems(PieceDraft(), 0))
         assertTrue(PieceWriter.problems(draft, 1).isEmpty())
         assertEquals(listOf("Height must be a number, like 4.5."), PieceWriter.problems(draft.copy(height = "tall"), 1))
@@ -78,6 +79,15 @@ class PieceTest {
         assertEquals("credit card", s.scaleReference)
         // Unknown category falls back safely
         assertEquals("other", PotAnalyzer.parse("""{"title":"x","category":"teapots"}""").category)
+    }
+
+    @Test fun tellsClaudeWhichPhotoIsForMeasuring() {
+        val both = PotAnalyzer.describePhotos(hasMeasuring = true, shopCount = 2)
+        assertTrue(both.startsWith("The first photo is a measuring photo"))
+        assertTrue("2 photos are the shop photos" in both)
+        assertTrue("other photo is the shop photo" in PotAnalyzer.describePhotos(true, 1))
+        assertFalse("shop photo" in PotAnalyzer.describePhotos(true, 0))
+        assertFalse("measuring" in PotAnalyzer.describePhotos(false, 3))
     }
 
     @Test fun publishesOneCommitAndRetriesWhenBranchMoved() {
