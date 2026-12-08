@@ -1,5 +1,6 @@
 ---
 title: Dark Vase with Indentations
+itemId: "1004"
 images:
   - ../../assets/pieces/dark vase with indentations.jpg
   - ../../assets/pieces/dark vase with indentations 2.jpg
