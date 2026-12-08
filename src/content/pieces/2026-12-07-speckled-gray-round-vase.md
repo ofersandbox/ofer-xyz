@@ -5,7 +5,7 @@ images:
   - ../../assets/pieces/2026-12-07-speckled-gray-round-vase-1.jpg
   - ../../assets/pieces/2026-12-07-speckled-gray-round-vase-2.jpg
 price: 55
-status: sold
+status: available
 category: vases
 shipping: medium
 date: 2026-12-07
