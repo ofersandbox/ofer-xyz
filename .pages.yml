@@ -14,8 +14,8 @@ content:
     filename: '{year}-{month}-{day}-{primary}.md'
     view:
       primary: title
-      fields: [title, status, price, category, date]
-      sort: [date, title, price]
+      fields: [title, itemId, status, price, category, date]
+      sort: [date, title, itemId, price]
       default:
         sort: date
         order: desc
