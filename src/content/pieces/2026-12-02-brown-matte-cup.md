@@ -1,5 +1,6 @@
 ---
 title: Brown Matte Cup
+itemId: "1023"
 images:
   - ../../assets/pieces/small brown matte cup.jpg
 price: 22

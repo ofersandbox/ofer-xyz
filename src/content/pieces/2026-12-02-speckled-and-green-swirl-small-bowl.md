@@ -1,5 +1,6 @@
 ---
 title: Speckled and Green Swirl small bowl
+itemId: "1039"
 images:
   - ../../assets/pieces/Speckled and Green Swirl small bowl.jpg
   - ../../assets/pieces/Speckled and Green Swirl small bowl 2.jpg

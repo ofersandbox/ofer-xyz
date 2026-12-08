@@ -1,5 +1,6 @@
 ---
 title: Dark Bowl with Carvings
+itemId: "1027"
 images:
   - ../../assets/pieces/dark bowl with carving 3.jpg
   - ../../assets/pieces/dark bowl with carvings 3.jpg

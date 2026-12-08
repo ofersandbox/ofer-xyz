@@ -1,5 +1,6 @@
 ---
 title: Dark Tall Bowl with Pattern
+itemId: "1029"
 images:
   - ../../assets/pieces/dark tall bowl with pattern.jpg
   - ../../assets/pieces/dark tall bowl with pattern 2.jpg

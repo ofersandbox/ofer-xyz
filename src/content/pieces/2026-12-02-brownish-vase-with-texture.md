@@ -1,5 +1,6 @@
 ---
 title: Brownish Vase with Texture
+itemId: "1017"
 images:
   - ../../assets/pieces/brownish vase with texture.jpg
 price: 55

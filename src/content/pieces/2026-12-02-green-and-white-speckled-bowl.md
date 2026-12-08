@@ -1,5 +1,6 @@
 ---
 title: Green and White Speckled Bowl
+itemId: "1033"
 images:
   - ../../assets/pieces/green and white speckled vase.jpg
 price: 45

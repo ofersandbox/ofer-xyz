@@ -1,5 +1,6 @@
 ---
 title: White Vase with Wavy Green and Red
+itemId: "1020"
 images:
   - ../../assets/pieces/white vase with wavy green and red.jpg
 price: 60

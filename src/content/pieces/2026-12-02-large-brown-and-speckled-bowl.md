@@ -1,5 +1,6 @@
 ---
 title: Large Brown and Speckled Bowl
+itemId: "1034"
 images:
   - ../../assets/pieces/large brown and speckled bowl.jpg
   - ../../assets/pieces/large brown and speckled bowl 2.jpg

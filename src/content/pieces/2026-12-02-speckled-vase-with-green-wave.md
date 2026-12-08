@@ -1,5 +1,6 @@
 ---
 title: Speckled Vase with Green Wave
+itemId: "1040"
 images:
   - ../../assets/pieces/Speckled Vase with Green Wave.jpg
 price: 60

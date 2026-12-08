@@ -1,5 +1,6 @@
 ---
 title: Blue and Brown Cup
+itemId: "1021"
 images:
   - ../../assets/pieces/small blue and brown cup.jpg
   - ../../assets/pieces/small blue and brown cup 2.jpg

@@ -1,5 +1,6 @@
 ---
 title: Brownish Speckled Vase
+itemId: "1025"
 images:
   - ../../assets/pieces/brownish specked vase.jpg
 price: 45

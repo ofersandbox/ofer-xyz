@@ -1,5 +1,6 @@
 ---
 title: Snowy Bowl with Carvings
+itemId: "1038"
 images:
   - ../../assets/pieces/snowy bowl with carvings.jpg
   - ../../assets/pieces/snowy bowl with carvings 2.jpg

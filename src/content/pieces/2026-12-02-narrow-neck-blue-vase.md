@@ -1,5 +1,6 @@
 ---
 title: Narrow Neck Blue Vase
+itemId: "1018"
 images:
   - ../../assets/pieces/narrow neck blue vase.jpg
 price: 39

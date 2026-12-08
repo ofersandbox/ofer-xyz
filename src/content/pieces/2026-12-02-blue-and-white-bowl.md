@@ -1,5 +1,6 @@
 ---
 title: Blue and White Bowl
+itemId: "1022"
 images:
   - ../../assets/pieces/small blue. and white bowl.jpg
 status: available

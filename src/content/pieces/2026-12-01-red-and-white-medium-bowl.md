@@ -1,5 +1,6 @@
 ---
 title: Red and White medium bowl
+itemId: "1015"
 images:
   - ../../assets/pieces/Red and White medium bowl.jpg
 price: 60

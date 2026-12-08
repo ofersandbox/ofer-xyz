@@ -1,5 +1,6 @@
 ---
 title: Speckled and Green Bowl
+itemId: "1041"
 images:
   - ../../assets/pieces/PXL_20261204_211238852.jpg
   - ../../assets/pieces/PXL_20261204_211241638.jpg

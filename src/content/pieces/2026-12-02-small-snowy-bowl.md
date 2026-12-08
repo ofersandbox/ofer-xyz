@@ -1,5 +1,6 @@
 ---
 title: Small Snowy Bowl
+itemId: "1037"
 images:
   - ../../assets/pieces/small snowy bowl.jpg
   - ../../assets/pieces/small snowy bowl 2.jpg

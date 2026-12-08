@@ -1,5 +1,6 @@
 ---
 title: Red and Speckled small bowl
+itemId: "1014"
 images:
   - ../../assets/pieces/Red and Speckled small bowl.jpg
 price: 45

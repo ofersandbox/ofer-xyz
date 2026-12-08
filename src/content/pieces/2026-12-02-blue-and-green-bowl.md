@@ -1,5 +1,6 @@
 ---
 title: Blue and Green Bowl
+itemId: "1016"
 images:
   - ../../assets/pieces/green and blue bowl.jpg
 price: 55

@@ -1,5 +1,6 @@
 ---
 title: Small Green and Speckled Bowl
+itemId: "1036"
 images:
   - ../../assets/pieces/small green and speckled bowl.jpg
   - ../../assets/pieces/small green and speckled bowl 2.jpg

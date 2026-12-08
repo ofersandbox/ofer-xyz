@@ -1,5 +1,6 @@
 ---
 title: Cup with Two Blues
+itemId: "1026"
 images:
   - ../../assets/pieces/small cup with two blues.jpg
 price: 25

@@ -1,5 +1,6 @@
 ---
 title: Brown Bowl
+itemId: "1012"
 images:
   - ../../assets/pieces/Brown Small Bowl.jpg
 price: 40

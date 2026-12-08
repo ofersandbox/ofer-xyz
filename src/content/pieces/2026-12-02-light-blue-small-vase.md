@@ -1,5 +1,6 @@
 ---
 title: Light Blue small Vase
+itemId: "1035"
 images:
   - ../../assets/pieces/light blue small vase.jpg
 price: 32

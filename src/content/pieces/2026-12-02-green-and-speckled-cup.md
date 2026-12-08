@@ -1,5 +1,6 @@
 ---
 title: Green and Speckled Cup
+itemId: "1030"
 images:
   - ../../assets/pieces/green and speckled cup.jpg
 price: 27

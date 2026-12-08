@@ -1,5 +1,6 @@
 ---
 title: Colorful small vase
+itemId: "1013"
 images:
   - ../../assets/pieces/Colorful small vase.jpg
 price: 35

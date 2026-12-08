@@ -1,5 +1,6 @@
 ---
 title: Red and White Bowl
+itemId: "1019"
 images:
   - ../../assets/pieces/red and white bowl.jpg
 price: 60
