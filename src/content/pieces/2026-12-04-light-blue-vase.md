@@ -1,5 +1,6 @@
 ---
 title: Light Blue Vase
+itemId: "1008"
 images:
   - ../../assets/pieces/PXL_20261204_211226906.jpg
 price: 55
