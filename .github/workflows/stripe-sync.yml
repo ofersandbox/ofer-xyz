@@ -32,6 +32,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The newest main, not the commit that started this run: runs queue up
+          # (concurrency above), and the one before may have just committed new
+          # Buy links that this run must see, or it would make duplicates.
+          ref: main
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version

@@ -251,6 +251,20 @@ for (const p of pieces) {
   }
 }
 
+// 4) Stray links: any still-active link this script made (it has a "piece" tag)
+// that isn't the one a piece file points to – e.g. a duplicate from an
+// interrupted run, or a piece that was deleted – is turned off, so the only
+// way to buy a piece is the Buy button on its page.
+if (!DRY && !counts.errors) {
+  const current = new Set(pieces.map((p) => get(p, 'stripeLink') && get(p, 'stripeLinkId')).filter(Boolean));
+  for await (const link of stripe.paymentLinks.list({ active: true, limit: 100 })) {
+    if (!link.metadata?.piece || current.has(link.id)) continue;
+    await deactivate(link.id);
+    counts.deactivated++;
+    console.log(`  – stray link off: ${link.metadata.piece}`);
+  }
+}
+
 console.log(`Done: ${counts.sold} sold, ${counts.deactivated} link(s) turned off, ${counts.created} link(s) ${DRY ? 'to create' : 'created'}, ${counts.errors} error(s).`);
 if (process.env.GITHUB_STEP_SUMMARY && !DRY) {
   await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,
