@@ -11,7 +11,8 @@ date: 2026-12-02
 height: 7
 mouth: 4.5
 weight: 29.6
-stripeLinkId: plink_1UiE6uC5LELKHwgt9x7RdUHq
-stripePriceCents: 4500
-soldDate: 2026-12-02
+stripeLinkId: plink_1UkVBVC5LELKHwgtwlK1UWZq
+stripePriceCents: 3600
+stripeLink: https://buy.stripe.com/test_dRmcN42Zf9Cb8AF0jyaZi29
+stripeName: Brown and White Textured Vase (ID 1010)
 ---
