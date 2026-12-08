@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import stripeConfig from '../../stripe.config.json';
 
 export type Piece = CollectionEntry<'pieces'>;
 
@@ -30,6 +31,12 @@ export async function soldPieces() {
     .filter((p) => p.data.status !== 'available')
     .sort((a, b) => (b.data.soldDate ?? b.data.date).getTime() - (a.data.soldDate ?? a.data.date).getTime());
 }
+
+// Store-wide sale, set in stripe.config.json ("sale": percent and message).
+// The Stripe sync script charges the same discounted price, so they always match.
+export const SALE_PERCENT = Math.min(Math.max(Number(stripeConfig.sale?.percent) || 0, 0), 90);
+export const SALE_MESSAGE = SALE_PERCENT ? String(stripeConfig.sale?.message ?? `${SALE_PERCENT}% off every piece`) : '';
+export const salePrice = (usd: number) => Math.round(usd * (100 - SALE_PERCENT)) / 100;
 
 export const formatPrice = (usd: number) =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: usd % 1 ? 2 : 0 }).format(usd);

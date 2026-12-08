@@ -4,7 +4,8 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PieceGrid from '../../components/PieceGrid.astro';
 import ShopNotice from '../../components/ShopNotice.astro';
-import { allPieces, availablePieces, formatDimensions, formatPrice, isBuyable } from '../../lib/pieces';
+import { allPieces, availablePieces, formatDimensions, isBuyable } from '../../lib/pieces';
+import Price from '../../components/Price.astro';
 import { categoryLabel, SITE } from '../../config';
 
 export const getStaticPaths = (async () => {
@@ -39,7 +40,7 @@ const askHref = `/contact/?piece=${encodeURIComponent(d.title)}`;
       <p class="eyebrow"><a href={`/category/${d.category}/`}>{categoryLabel(d.category)}</a></p>
       <h1>{d.title}</h1>
 
-      {d.status === 'available' && d.price && <p class="price">{formatPrice(d.price)}</p>}
+      {d.status === 'available' && d.price && <p class="price"><Price price={d.price} /></p>}
       {d.status === 'sold' && <p><span class="badge badge-sold">Sold</span></p>}
       {d.status === 'not-for-sale' && <p><span class="badge">Not for sale</span></p>}
       {dimensions && <p class="dimensions">{dimensions}</p>}

@@ -1,0 +1,19 @@
+---
+// A piece's price. During a store-wide sale: the full price struck through,
+// then the sale price (the amount Stripe charges).
+import { formatPrice, salePrice, SALE_PERCENT } from '../lib/pieces';
+interface Props { price: number }
+const { price } = Astro.props;
+---
+{SALE_PERCENT ? (
+  <span class="price-sale">
+    <s class="was"><span class="visually-hidden">Was </span>{formatPrice(price)}</s>{' '}
+    <span class="now"><span class="visually-hidden">now </span>{formatPrice(salePrice(price))}</span>
+  </span>
+) : formatPrice(price)}
+
+<style>
+  .price-sale { white-space: nowrap; }
+  .was { color: var(--ink-soft); font-weight: 400; font-size: 0.85em; text-decoration-thickness: 1.5px; margin-right: 0.15em; }
+  .now { color: var(--clay-dark); font-weight: 600; }
+</style>

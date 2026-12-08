@@ -6,7 +6,7 @@
 //      (sold, sold in person, or switched to "not-for-sale"). A sold piece stays
 //      in the shop, marked Sold, for `soldShownDays` (stripe.config.json, default 3).
 //   3. Creates a one-time-only Stripe payment link for every available piece
-//      that has a price but no link yet (or whose price changed).
+//      that has a price but no link yet (or whose price or the sale changed).
 //
 // Usage:
 //   STRIPE_SECRET_KEY=rk_test_... npm run stripe:sync              # do it
@@ -82,9 +82,13 @@ async function save(p) {
   await fs.writeFile(p.file, `---\n${p.doc.toString().trimEnd()}\n---\n${p.body}`);
   p.dirty = false;
 }
+// What Stripe charges: the piece's price minus any store-wide sale
+// ("sale.percent" in stripe.config.json; the site shows the same number).
+// Changing the sale changes this, so every Buy link is replaced on the next run.
+const SALE_PERCENT = Math.min(Math.max(Number(config.sale?.percent) || 0, 0), 90);
 const priceCents = (p) => {
   const v = Number(get(p, 'price'));
-  return Number.isFinite(v) && v > 0 ? Math.round(v * 100) : null;
+  return Number.isFinite(v) && v > 0 ? Math.round(v * (100 - SALE_PERCENT)) : null;
 };
 const today = (unix) => new Date(unix * 1000).toISOString().slice(0, 10);
 const todayStr = new Date().toISOString().slice(0, 10); // UTC, same as the site build

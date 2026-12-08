@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { formatDimensions, formatPrice, type Piece } from '../lib/pieces';
+import { formatDimensions, type Piece } from '../lib/pieces';
+import Price from './Price.astro';
 interface Props { piece: Piece; eager?: boolean }
 const { piece, eager = false } = Astro.props;
 const { title, images, price, status } = piece.data;
@@ -14,7 +15,7 @@ const dimensions = formatDimensions(piece.data);
   <div class="meta">
     <h3>{title}</h3>
     <span class="price">
-      {status === 'available' && price ? formatPrice(price) : status === 'not-for-sale' ? 'Not for sale' : status === 'sold' ? 'Sold' : ''}
+      {status === 'available' && price ? <Price price={price} /> : status === 'not-for-sale' ? 'Not for sale' : status === 'sold' ? 'Sold' : ''}
     </span>
   </div>
   {dimensions && <p class="dims">{dimensions}</p>}

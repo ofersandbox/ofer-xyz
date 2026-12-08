@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import PieceGrid from '../components/PieceGrid.astro';
 import Newsletter from '../components/Newsletter.astro';
 import ShopNotice from '../components/ShopNotice.astro';
-import { availablePieces, allPieces, formatPrice } from '../lib/pieces';
+import { availablePieces, allPieces } from '../lib/pieces';
+import Price from '../components/Price.astro';
 import featured from '../data/featured.json';
 import { NEWSLETTER_ON, SITE } from '../config';
 
@@ -35,7 +36,7 @@ const hero = pick?.data.images[0];
         <figcaption>
           <span class="eyebrow">Piece of the day</span>
           <a href={`/piece/${pick.id}/`}>{pick.data.title}</a>
-          {pick.data.status === 'available' && pick.data.price && <span class="muted">· {formatPrice(pick.data.price)}</span>}
+          {pick.data.status === 'available' && pick.data.price && <span class="muted">· <Price price={pick.data.price} /></span>}
         </figcaption>
       </figure>
     )}

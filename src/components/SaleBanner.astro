@@ -1,0 +1,14 @@
+---
+// Thin strip above the header on every page while a sale is on
+// ("sale" in stripe.config.json).
+import { SALE_MESSAGE } from '../lib/pieces';
+---
+{SALE_MESSAGE && (
+  <p class="sale-banner" role="note"><a href="/shop/">{SALE_MESSAGE} <span aria-hidden="true">→</span></a></p>
+)}
+
+<style>
+  .sale-banner { margin: 0; background: var(--clay-dark); color: #fff; text-align: center; font-size: 0.92rem; font-weight: 500; letter-spacing: 0.01em; }
+  .sale-banner a { display: block; padding: 0.5rem 1rem; color: inherit; text-decoration: none; }
+  .sale-banner a:hover { text-decoration: underline; }
+</style>
