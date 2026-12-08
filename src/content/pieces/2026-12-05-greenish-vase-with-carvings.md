@@ -12,7 +12,8 @@ date: 2026-12-05
 height: 5.5
 mouth: 4
 weight: 17.3
-stripeLink: https://buy.stripe.com/test_7sY28q8jz6pZaIN3vKaZi1V
-stripeLinkId: plink_1UkCiFC5LELKHwgtjVDLekwI
+stripeLink: https://buy.stripe.com/test_dRmfZg6brg0z2ch0jyaZi25
+stripeLinkId: plink_1UkUypC5LELKHwgtMMQztcCh
 stripePriceCents: 4400
+stripeName: Greenish vase with Carvings (ID 1005)
 ---
