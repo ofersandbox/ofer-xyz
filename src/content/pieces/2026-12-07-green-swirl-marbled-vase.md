@@ -1,5 +1,6 @@
 ---
 title: Green Swirl Marbled Vase
+itemId: "1001"
 images:
   - ../../assets/pieces/2026-12-07-green-swirl-marbled-vase-1.jpg
   - ../../assets/pieces/2026-12-07-green-swirl-marbled-vase-2.jpg
