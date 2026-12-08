@@ -1,5 +1,6 @@
 ---
 title: Greenish vase with Carvings
+itemId: "1005"
 images:
   - ../../assets/pieces/PXL_20261205_165422246.jpg
   - ../../assets/pieces/greenish vase with carvings 2.jpg
