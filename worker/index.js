@@ -1,4 +1,7 @@
-// The site's only server code: receives the Contact form and emails it to you.
+// The site's only server code. Two jobs, both ending in an email to your inbox:
+//   • /api/contact         – the Contact form
+//   • /api/stripe-webhook  – Stripe tells us a piece sold → "Sold: …" email with
+//                            the buyer's shipping address (see handleStripe below)
 //
 // Everything else on the site is static files served directly by Cloudflare;
 // this Worker only ever sees requests to /api/* (see "run_worker_first" in
@@ -23,6 +26,7 @@ const EMAIL_RE = /^[^\s@<>()",;:\\[\]]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/stripe-webhook') return handleStripe(request, env);
     if (url.pathname !== '/api/contact') return new Response('Not found', { status: 404, headers: SECURITY_HEADERS });
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { ...SECURITY_HEADERS, Allow: 'POST' } });
 
@@ -132,4 +136,143 @@ function mime({ from, to, replyTo, subject, text }) {
     '',
     body,
   ].join('\r\n');
+}
+
+// ---------- Sale emails (Stripe webhook) ----------
+//
+// Stripe calls this when a checkout completes. We check Stripe's signature
+// (STRIPE_WEBHOOK_SECRET, a Cloudflare secret) so nobody else can trigger it,
+// then email you the sale. Buyer details go only into that email – never logs.
+// If the email can't be sent we answer 500, and Stripe retries for days.
+
+const SIGNATURE_TOLERANCE = 300; // seconds
+
+async function handleStripe(request, env) {
+  if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { ...SECURITY_HEADERS, Allow: 'POST' } });
+  if (!env.STRIPE_WEBHOOK_SECRET) {
+    console.error('stripe: STRIPE_WEBHOOK_SECRET secret missing');
+    return new Response('Not configured', { status: 500, headers: SECURITY_HEADERS });
+  }
+  if (Number(request.headers.get('Content-Length') ?? 0) > 512000) return new Response('Too large', { status: 413, headers: SECURITY_HEADERS });
+  const raw = await request.text();
+  if (!(await stripeSignatureOk(raw, request.headers.get('Stripe-Signature'), env.STRIPE_WEBHOOK_SECRET))) {
+    console.log('stripe: refused: bad signature');
+    return new Response('Bad signature', { status: 400, headers: SECURITY_HEADERS });
+  }
+
+  let event;
+  try { event = JSON.parse(raw); } catch { return new Response('Bad JSON', { status: 400, headers: SECURITY_HEADERS }); }
+  const kind = {
+    'checkout.session.completed': 'completed',
+    'checkout.session.async_payment_succeeded': 'cleared',
+    'checkout.session.async_payment_failed': 'failed',
+  }[event.type];
+  const session = event.data?.object;
+  if (!kind || session?.object !== 'checkout.session') {
+    return new Response('Ignored', { status: 200, headers: SECURITY_HEADERS }); // other events: nothing to do
+  }
+
+  if (!env.CONTACT_INBOX || !env.CONTACT_EMAIL) {
+    console.error('stripe: CONTACT_INBOX variable or CONTACT_EMAIL binding missing');
+    return new Response('Not configured', { status: 500, headers: SECURITY_HEADERS });
+  }
+  const sale = saleEmail(session, kind);
+  const raw2 = mime({
+    from: `"Ofer Ceramics shop" <${FROM}>`,
+    to: env.CONTACT_INBOX,
+    replyTo: sale.replyTo,
+    subject: sale.subject,
+    text: sale.text,
+  });
+  try {
+    await env.CONTACT_EMAIL.send(new EmailMessage(FROM, env.CONTACT_INBOX, raw2));
+  } catch (e) {
+    console.error('stripe: sale email failed:', e?.message ?? e);
+    return new Response('Email failed', { status: 500, headers: SECURITY_HEADERS });
+  }
+  console.log(`stripe: sale email sent (${kind}, ${event.livemode ? 'live' : 'test'})`);
+  return new Response('OK', { status: 200, headers: SECURITY_HEADERS });
+}
+
+/** Stripe-Signature: "t=<unix>,v1=<hex HMAC-SHA256 of `${t}.${body}`>[,v1=…]". */
+async function stripeSignatureOk(body, headerValue, secret) {
+  if (!headerValue) return false;
+  const parts = headerValue.split(',').map((kv) => kv.split('='));
+  const t = parts.find(([k]) => k === 't')?.[1];
+  const sigs = parts.filter(([k]) => k === 'v1').map(([, v]) => v);
+  if (!t || !/^\d+$/.test(t) || !sigs.length) return false;
+  if (Math.abs(Date.now() / 1000 - Number(t)) > SIGNATURE_TOLERANCE) return false; // replayed / stale
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(`${t}.${body}`)));
+  const expected = [...mac].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return sigs.some((s) => timingSafeEqual(s, expected));
+}
+const timingSafeEqual = (a, b) => {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+};
+
+/** The "Sold" email: subject, plain text, and the buyer's address for Reply-To. */
+function saleEmail(s, kind) {
+  const md = s.metadata ?? {};
+  const slug = oneLine(String(md.piece ?? '')).slice(0, 120);
+  // Links made before titles were stored only have the file name: tidy that up.
+  const title = oneLine(String(md.title ?? '')).slice(0, 150) ||
+    slug.replace(/^\d{4}-\d\d-\d\d-/, '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()) || 'A piece';
+  const itemId = oneLine(String(md.item_id ?? '')).slice(0, 40);
+  const cur = String(s.currency ?? 'usd').toUpperCase();
+  const money = (cents) => (typeof cents === 'number' ? new Intl.NumberFormat('en-US', { style: 'currency', currency: cur }).format(cents / 100) : '—');
+  const totals = s.total_details ?? {};
+  const buyer = s.customer_details ?? {};
+  const ship = s.collected_information?.shipping_details ?? s.shipping_details ?? {};
+  const addr = ship.address ?? buyer.address ?? {};
+  const addressLines = [
+    oneLine(String(ship.name ?? buyer.name ?? '')),
+    addr.line1, addr.line2,
+    [addr.city, [addr.state, addr.postal_code].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+    addr.country && addr.country !== 'US' ? addr.country : '',
+  ].map((l) => oneLine(String(l ?? ''))).filter(Boolean);
+  const email = String(buyer.email ?? '').trim();
+  const emailOk = email.length <= 200 && EMAIL_RE.test(email);
+  const pi = typeof s.payment_intent === 'string' ? s.payment_intent : s.payment_intent?.id;
+  const dash = `https://dashboard.stripe.com/${s.livemode ? '' : 'test/'}${pi ? `payments/${pi}` : `checkout/sessions/${s.id}`}`;
+  const name = itemId ? `${title} (ID ${itemId})` : title;
+  const pending = kind === 'completed' && s.payment_status !== 'paid'; // bank payments clear later
+
+  const headline = {
+    completed: pending ? 'SOLD, but the payment is still clearing (bank payment). Wait for the "Payment cleared" email before shipping.' : 'SOLD. The payment went through, so it is ready to ship.',
+    cleared: 'PAYMENT CLEARED. The bank payment for this piece went through: it is ready to ship.',
+    failed: 'PAYMENT FAILED. The bank payment for this piece did not go through. Do not ship it. In Pages CMS, set the piece back to Available to sell it again.',
+  }[kind];
+  const subject = `${{ completed: pending ? 'Sold (payment clearing)' : 'Sold', cleared: 'Payment cleared', failed: 'Payment failed' }[kind]}: ${name}, ${money(s.amount_total)}${s.livemode ? '' : ' [TEST]'}`;
+  const text = [
+    s.livemode ? null : 'TEST MODE: no real money was paid.',
+    s.livemode ? null : '',
+    headline,
+    '',
+    `Piece:     ${title}`,
+    itemId ? `ID:        ${itemId}` : null,
+    slug ? `Page:      https://ofer-ceramics.studio/piece/${slug}/` : null,
+    '',
+    `Piece price: ${money(s.amount_subtotal)}`,
+    totals.amount_discount ? `Discount:    -${money(totals.amount_discount)}` : null,
+    `Shipping:    ${money(totals.amount_shipping)}`,
+    `Sales tax:   ${money(totals.amount_tax)}`,
+    `Total paid:  ${money(s.amount_total)}`,
+    '',
+    'Ship to:',
+    ...(addressLines.length ? addressLines.map((l) => `  ${l}`) : ['  (no address given – check Stripe)']),
+    '',
+    `Buyer email: ${emailOk ? email : '(see Stripe)'}`,
+    buyer.phone ? `Buyer phone: ${oneLine(String(buyer.phone)).slice(0, 40)}` : null,
+    '',
+    `In Stripe:   ${dash}`,
+    '',
+    emailOk ? 'Reply to this email to write to the buyer.' : null,
+    'The shop marks the piece Sold on its own within the hour.',
+  ].filter((l) => l !== null).join('\n') + '\n';
+  return { subject: subject.slice(0, 250), text, replyTo: emailOk ? email : FROM };
 }

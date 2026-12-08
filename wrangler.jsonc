@@ -1,5 +1,7 @@
-// Cloudflare Workers config: serves the built static site from dist/, plus one
-// tiny API route for the Contact form (worker/index.js).
+// Cloudflare Workers config: serves the built static site from dist/, plus two
+// small API routes (worker/index.js): the Contact form, and Stripe's sale
+// webhook, which emails you each sale. Its signing secret is the Cloudflare
+// secret STRIPE_WEBHOOK_SECRET (set in the dashboard, never in this file).
 // Security headers for the pages come from public/_headers (copied into dist/).
 {
   "name": "ofer-xyz",

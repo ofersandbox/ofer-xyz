@@ -234,7 +234,7 @@ for (const p of pieces) {
         shipping_options: [{ shipping_rate: await shippingRate(tier) }],
         automatic_tax: { enabled: Boolean(config.automaticTax) },
         after_completion: { type: 'redirect', redirect: { url: `${config.siteUrl}/thanks/` } },
-        metadata: { piece: p.slug, item_id: itemId },
+        metadata: { piece: p.slug, item_id: itemId, title: title.slice(0, 450) },
         payment_intent_data: { description: `${name} (${p.slug})`, metadata: { piece: p.slug, item_id: itemId } },
       }
     );
