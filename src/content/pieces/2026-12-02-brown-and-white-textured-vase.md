@@ -1,9 +1,10 @@
 ---
 title: Brown and White Textured Vase
+itemId: "1010"
 images:
   - ../../assets/pieces/brown and white textured vase.jpg
 price: 45
-status: sold
+status: available
 category: vases
 shipping: medium
 date: 2026-12-02
