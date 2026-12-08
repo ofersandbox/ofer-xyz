@@ -14,9 +14,9 @@ width: 5.25
 mouth: 3.75
 weight: 23.7
 glaze: Speckled gray-tan with blue and brown accents
-stripeLinkId: plink_1UkCiJC5LELKHwgtT6nnzESo
+stripeLinkId: plink_1UkUoBC5LELKHwgtMpIrW4LU
 stripePriceCents: 4400
-soldDate: 2026-12-08
-soldShowUntil: 2026-12-11
+stripeLink: https://buy.stripe.com/test_aFaaEWczPbKj9EJfesaZi23
+stripeName: Speckled Gray Round Vase (ID 1003)
 ---
 A rounded, belly-shaped vase with a short neck and a gently flared rim. The glossy glaze shifts between warm gray, tan and soft blue, with fine dark speckles, a thin brown band at the shoulder and a brown rim. Good for a full bunch of flowers or dried stems, or simply on its own on a shelf.
