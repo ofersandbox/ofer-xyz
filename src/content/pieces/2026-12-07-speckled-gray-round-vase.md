@@ -1,5 +1,6 @@
 ---
 title: Speckled Gray Round Vase
+itemId: "1003"
 images:
   - ../../assets/pieces/2026-12-07-speckled-gray-round-vase-1.jpg
   - ../../assets/pieces/2026-12-07-speckled-gray-round-vase-2.jpg
