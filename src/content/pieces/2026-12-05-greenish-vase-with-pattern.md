@@ -1,5 +1,6 @@
 ---
 title: Greenish Vase with Pattern
+itemId: "1006"
 images:
   - ../../assets/pieces/PXL_20261205_213815847.jpg
   - ../../assets/pieces/PXL_20261205_213812974.jpg
