@@ -10,7 +10,7 @@ shipping: large
 date: 2026-12-02
 height: 4.25
 mouth: 11
-stripeLink: https://buy.stripe.com/test_dRm4gy2Zf5lVbMRaYcaZi19
-stripeLinkId: plink_1UiNKcC5LELKHwgtwPNw3ibE
-stripePriceCents: 7500
+stripeLink: https://buy.stripe.com/test_bJe9AS9nDg0z18d1nCaZi1I
+stripeLinkId: plink_1UkCi3C5LELKHwgtGMGeqmkZ
+stripePriceCents: 6000
 ---

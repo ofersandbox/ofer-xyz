@@ -12,8 +12,8 @@ height: 4
 mouth: 7
 weight: 16.7
 glaze: Blue-black with speckled white interior
-stripeLink: https://buy.stripe.com/test_eVq6oG43j9Cb4kpc2gaZi1p
-stripeLinkId: plink_1Uk9AtC5LELKHwgtUdEFvSuI
-stripePriceCents: 5000
+stripeLink: https://buy.stripe.com/test_00wbJ057naGf5ot4zOaZi1X
+stripeLinkId: plink_1UkCiHC5LELKHwgtovf7sbXT
+stripePriceCents: 4000
 ---
 A flared bowl with a glossy blue-black exterior, carved with bands of hatched lines around the lower half, and a soft blue edge at the rim. The interior is a speckled oatmeal white with visible throwing rings. A good size for salads, noodles or fruit.

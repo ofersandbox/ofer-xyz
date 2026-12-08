@@ -11,7 +11,7 @@ height: 3.5
 mouth: 9
 weight: 28.7
 glaze: Glossy clear
-stripeLink: https://buy.stripe.com/test_3cI7sK6br5lV3gl2rGaZi0W
-stripeLinkId: plink_1UiMpqC5LELKHwgtBiYKYtZc
-stripePriceCents: 6000
+stripeLink: https://buy.stripe.com/test_bJe7sKarH3dNdUZ0jyaZi1K
+stripeLinkId: plink_1UkCi5C5LELKHwgt1VgMSvGL
+stripePriceCents: 4800
 ---

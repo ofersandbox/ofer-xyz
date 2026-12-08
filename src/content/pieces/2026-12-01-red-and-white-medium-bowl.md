@@ -12,7 +12,7 @@ mouth: 8.5
 weight: 33.5
 clay: White
 glaze: Clear
-stripeLink: https://buy.stripe.com/test_5kQ3cuczP29JbMR3vKaZi0L
-stripeLinkId: plink_1UiMpjC5LELKHwgt41l99PQE
-stripePriceCents: 6000
+stripeLink: https://buy.stripe.com/test_14A00ifM1dSrcQVfesaZi1v
+stripeLinkId: plink_1UkChsC5LELKHwgtpgJ776Y3
+stripePriceCents: 4800
 ---

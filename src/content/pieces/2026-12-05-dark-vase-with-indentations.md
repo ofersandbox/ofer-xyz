@@ -11,7 +11,7 @@ date: 2026-12-05
 height: 6.5
 mouth: 3.5
 weight: 19.7
-stripeLink: https://buy.stripe.com/test_6oU14mdDT7u30493vKaZi1f
-stripeLinkId: plink_1UjLwNC5LELKHwgtdMk7GEr9
-stripePriceCents: 6200
+stripeLink: https://buy.stripe.com/test_9B628qfM1cOn5ot9U8aZi1U
+stripeLinkId: plink_1UkCiEC5LELKHwgtMKYEV81f
+stripePriceCents: 4960
 ---

@@ -10,7 +10,7 @@ shipping: medium
 date: 2026-12-02
 height: 3
 mouth: 6
-stripeLink: https://buy.stripe.com/test_8x2dR8eHXdSr3gleaoaZi0X
-stripeLinkId: plink_1UiMprC5LELKHwgtXGQfTu5d
-stripePriceCents: 4000
+stripeLink: https://buy.stripe.com/test_4gM7sK43jcOn7wB8Q4aZi1L
+stripeLinkId: plink_1UkCi6C5LELKHwgtUqhsoUCw
+stripePriceCents: 3200
 ---

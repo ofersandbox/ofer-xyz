@@ -11,7 +11,7 @@ height: 4.5
 mouth: 9.5
 weight: 43.9
 glaze: 1/2 matte 1/2 glossy
-stripeLink: https://buy.stripe.com/test_6oUeVc2Zf6pZeZ39U8aZi0N
-stripeLinkId: plink_1UiMpkC5LELKHwgtFpFDcmSw
-stripePriceCents: 5500
+stripeLink: https://buy.stripe.com/test_fZueVcdDTbKjeZ36HWaZi1w
+stripeLinkId: plink_1UkChtC5LELKHwgt1pSzE0p7
+stripePriceCents: 4400
 ---
