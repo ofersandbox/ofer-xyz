@@ -11,7 +11,8 @@ shipping: medium
 date: 2026-12-02
 height: 3
 mouth: 6
-stripeLink: https://buy.stripe.com/test_4gM7sK43jcOn7wB8Q4aZi1L
-stripeLinkId: plink_1UkCi6C5LELKHwgtUqhsoUCw
+stripeLink: https://buy.stripe.com/test_aFa9ASbvLbKj8AF6HWaZi2v
+stripeLinkId: plink_1UkVWzC5LELKHwgtSFX1M5El
 stripePriceCents: 3200
+stripeName: Small Green and Speckled Bowl (ID 1036)
 ---

@@ -13,7 +13,8 @@ mouth: 8.5
 weight: 33.5
 clay: White
 glaze: Clear
-stripeLink: https://buy.stripe.com/test_14A00ifM1dSrcQVfesaZi1v
-stripeLinkId: plink_1UkChsC5LELKHwgtpgJ776Y3
+stripeLink: https://buy.stripe.com/test_8x2dR8arHdSrg378Q4aZi2f
+stripeLinkId: plink_1UkVWnC5LELKHwgt69HQoAza
 stripePriceCents: 4800
+stripeName: Red and White medium bowl (ID 1015)
 ---

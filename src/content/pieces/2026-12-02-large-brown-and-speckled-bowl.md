@@ -11,7 +11,8 @@ shipping: large
 date: 2026-12-02
 height: 4.25
 mouth: 11
-stripeLink: https://buy.stripe.com/test_bJe9AS9nDg0z18d1nCaZi1I
-stripeLinkId: plink_1UkCi3C5LELKHwgtGMGeqmkZ
+stripeLink: https://buy.stripe.com/test_aFadR843j4hR4kpc2gaZi2s
+stripeLinkId: plink_1UkVWxC5LELKHwgtAxlxXfIz
 stripePriceCents: 6000
+stripeName: Large Brown and Speckled Bowl (ID 1034)
 ---

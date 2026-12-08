@@ -11,7 +11,8 @@ date: 2026-12-02
 height: 7
 mouth: 3.75
 weight: 26.4
-stripeLink: https://buy.stripe.com/test_fZuaEW43j15FcQV4zOaZi1P
-stripeLinkId: plink_1UkCi9C5LELKHwgt3oTkVh7s
+stripeLink: https://buy.stripe.com/test_bJe3cu57neWveZ3eaoaZi2z
+stripeLinkId: plink_1UkVX2C5LELKHwgtTI8iG7ch
 stripePriceCents: 4800
+stripeName: Speckled Vase with Green Wave (ID 1040)
 ---

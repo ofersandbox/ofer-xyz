@@ -11,7 +11,8 @@ date: 2026-12-02
 height: 3.75
 mouth: 3
 weight: 5.9
-stripeLink: https://buy.stripe.com/test_fZu8wO2ZfbKj5ot1nCaZi1B
-stripeLinkId: plink_1UkChxC5LELKHwgts1l5iZkd
+stripeLink: https://buy.stripe.com/test_14AdR88jz5lV8AFgiwaZi2l
+stripeLinkId: plink_1UkVWsC5LELKHwgtFhSnjDA9
 stripePriceCents: 2000
+stripeName: Cup with Two Blues (ID 1026)
 ---

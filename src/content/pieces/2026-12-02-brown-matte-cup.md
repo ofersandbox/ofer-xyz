@@ -11,7 +11,8 @@ date: 2026-12-02
 height: 3.25
 mouth: 2.75
 weight: 4.2
-stripeLink: https://buy.stripe.com/test_9B600ifM13dN9EJ0jyaZi1x
-stripeLinkId: plink_1UkChtC5LELKHwgtjai63EjZ
+stripeLink: https://buy.stripe.com/test_6oUcN4gQ529J6sx0jyaZi2h
+stripeLinkId: plink_1UkVWpC5LELKHwgtRILyPpfT
 stripePriceCents: 1760
+stripeName: Brown Matte Cup (ID 1023)
 ---

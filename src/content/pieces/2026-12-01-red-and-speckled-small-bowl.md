@@ -13,7 +13,8 @@ mouth: 6.5
 weight: 14.8
 clay: Speckled with stain
 glaze: Clear
-stripeLink: https://buy.stripe.com/test_bJe9AS57n7u3dUZ3vKaZi1u
-stripeLinkId: plink_1UkChrC5LELKHwgtvjPQ8gR7
+stripeLink: https://buy.stripe.com/test_cNi14m9nD9Cb3gl3vKaZi2e
+stripeLinkId: plink_1UkVWnC5LELKHwgtQsKYFQts
 stripePriceCents: 3600
+stripeName: Red and Speckled small bowl (ID 1014)
 ---

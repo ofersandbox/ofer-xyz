@@ -12,7 +12,8 @@ height: 4.5
 mouth: 9.5
 weight: 43.9
 glaze: 1/2 matte 1/2 glossy
-stripeLink: https://buy.stripe.com/test_fZueVcdDTbKjeZ36HWaZi1w
-stripeLinkId: plink_1UkChtC5LELKHwgt1pSzE0p7
+stripeLink: https://buy.stripe.com/test_6oUbJ07fveWvcQV3vKaZi2g
+stripeLinkId: plink_1UkVWoC5LELKHwgtJ678Um7h
 stripePriceCents: 4400
+stripeName: Blue and Green Bowl (ID 1016)
 ---

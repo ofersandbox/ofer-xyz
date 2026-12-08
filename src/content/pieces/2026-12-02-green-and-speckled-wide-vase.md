@@ -11,7 +11,8 @@ date: 2026-12-02
 height: 6
 mouth: 3.75
 weight: 12.1
-stripeLink: https://buy.stripe.com/test_7sY3cubvLeWv049fesaZi1G
-stripeLinkId: plink_1UkCi1C5LELKHwgtAfjqonw0
+stripeLink: https://buy.stripe.com/test_7sY28qczP15FaINaYcaZi2q
+stripeLinkId: plink_1UkVWvC5LELKHwgtC5y9PimP
 stripePriceCents: 4640
+stripeName: Green and Speckled Wide Vase (ID 1032)
 ---

@@ -11,7 +11,8 @@ date: 2026-12-02
 height: 6.5
 mouth: 4
 weight: 33.6
-stripeLink: https://buy.stripe.com/test_8x25kCbvL5lV7wBfesaZi1z
-stripeLinkId: plink_1UkChvC5LELKHwgtFLf1Nz8z
+stripeLink: https://buy.stripe.com/test_dRm9AS57n01BdUZ3vKaZi2j
+stripeLinkId: plink_1UkVWqC5LELKHwgtJF0QuB8J
 stripePriceCents: 3600
+stripeName: Brownish Speckled Vase (ID 1025)
 ---

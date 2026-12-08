@@ -11,7 +11,8 @@ date: 2026-12-02
 height: 5
 mouth: 4
 weight: 18
-stripeLink: https://buy.stripe.com/test_bJe00igQ55lV8AF8Q4aZi1J
-stripeLinkId: plink_1UkCi4C5LELKHwgtsETkzfiZ
+stripeLink: https://buy.stripe.com/test_fZu28qgQ5g0zcQV4zOaZi2t
+stripeLinkId: plink_1UkVWxC5LELKHwgtqL9whQMf
 stripePriceCents: 2560
+stripeName: Light Blue small Vase (ID 1035)
 ---

@@ -11,7 +11,8 @@ date: 2026-12-01
 height: 7
 mouth: 4.5
 weight: 26.6
-stripeLink: https://buy.stripe.com/test_3cIeVc6brg0zcQVgiwaZi1A
-stripeLinkId: plink_1UkChwC5LELKHwgtl1dVhCil
+stripeLink: https://buy.stripe.com/test_cNifZg8jz9Cb4kp8Q4aZi2k
+stripeLinkId: plink_1UkVWrC5LELKHwgt48gsALYw
 stripePriceCents: 4400
+stripeName: Brownish Vase with Texture (ID 1017)
 ---

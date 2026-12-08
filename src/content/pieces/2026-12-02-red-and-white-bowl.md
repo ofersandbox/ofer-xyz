@@ -12,7 +12,8 @@ height: 3.5
 mouth: 9
 weight: 28.7
 glaze: Glossy clear
-stripeLink: https://buy.stripe.com/test_bJe7sKarH3dNdUZ0jyaZi1K
-stripeLinkId: plink_1UkCi5C5LELKHwgt1VgMSvGL
+stripeLink: https://buy.stripe.com/test_5kQ4gyarH29JcQV6HWaZi2u
+stripeLinkId: plink_1UkVWyC5LELKHwgtA0Bl5nRP
 stripePriceCents: 4800
+stripeName: Red and White Bowl (ID 1019)
 ---
