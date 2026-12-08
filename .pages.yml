@@ -25,7 +25,7 @@ content:
         type: string
         required: true
       - name: itemId
-        label: ID (optional; shown on the piece page and in Stripe)
+        label: ID (leave empty to get the next number automatically)
         type: string
       - name: images
         label: Photos (first one is the main photo)

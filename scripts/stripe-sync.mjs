@@ -5,6 +5,7 @@
 //   2. Turns off the Stripe link of any piece that is no longer available
 //      (sold, sold in person, or switched to "not-for-sale"). A sold piece stays
 //      in the shop, marked Sold, for `soldShownDays` (stripe.config.json, default 3).
+//   0. Gives any piece without an ID the next free number.
 //   3. Creates a one-time-only Stripe payment link for every available piece
 //      that has a price but no link yet (or whose price or the sale changed).
 //
@@ -130,6 +131,21 @@ async function deactivate(linkId) {
 
 // ---------- main ----------
 const pieces = await loadPieces();
+
+// 0) IDs: a piece with no ID gets the next number after the highest numeric ID
+// in use (oldest piece first). IDs you type yourself are never changed.
+{
+  const idOf = (p) => String(get(p, 'itemId') ?? '').trim();
+  let next = Math.max(1000, ...pieces.map(idOf).filter((v) => /^\d+$/.test(v)).map(Number)) + 1;
+  const missing = pieces.filter((p) => !idOf(p))
+    .sort((a, b) => ymd(get(a, 'date') ?? '').localeCompare(ymd(get(b, 'date') ?? '')) || a.slug.localeCompare(b.slug));
+  for (const p of missing) {
+    set(p, 'itemId', String(next));
+    console.log(`  # ID ${next}: ${p.slug}${DRY ? ' (dry run: not saved)' : ''}`);
+    next++;
+  }
+  if (!DRY) for (const p of missing) await save(p);
+}
 const byLink = new Map(pieces.filter((p) => get(p, 'stripeLinkId')).map((p) => [get(p, 'stripeLinkId'), p]));
 const counts = { sold: 0, deactivated: 0, created: 0, errors: 0 };
 
