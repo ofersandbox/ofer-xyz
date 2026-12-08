@@ -10,6 +10,9 @@ const pieces = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // Optional ID of your choosing. Shown on the piece page (not the thumbnails)
+      // and added to the Stripe product name, so it's on receipts and payments.
+      itemId: z.coerce.string().trim().max(40).optional(),
       date: z.coerce.date(),
       category: z.enum(categorySlugs),
       // available  – for sale (Buy button appears once the Stripe link exists)
@@ -32,6 +35,7 @@ const pieces = defineCollection({
       stripeLink: z.string().url().optional(),
       stripeLinkId: z.string().optional(),
       stripePriceCents: z.number().int().optional(),
+      stripeName: z.string().optional(),
       soldDate: z.coerce.date().optional(),
       soldShowUntil: z.coerce.date().optional(), // sold piece stays in the shop until this day
     }),

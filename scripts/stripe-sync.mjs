@@ -198,10 +198,17 @@ for (const p of pieces) {
     del(p, 'soldShowUntil');
     const cents = priceCents(p);
     if (!cents) { await save(p); continue; } // no price yet: shows "ask about it"
-    if (!RESET && linkId && get(p, 'stripeLink') && get(p, 'stripePriceCents') === cents) { await save(p); continue; }
-
-    if (linkId) { await deactivate(linkId); console.log(`  – old link off (${RESET ? 'replacing all links' : 'price changed'}): ${p.slug}`); }
+    // The name buyers see at checkout and on receipts, and you see in Stripe and
+    // its payment emails: the title, plus the piece's ID when it has one.
     const title = String(get(p, 'title') ?? p.slug);
+    const itemId = String(get(p, 'itemId') ?? '').trim().slice(0, 40);
+    const name = itemId ? `${title} (ID ${itemId})` : title;
+    // Links made before IDs existed have no stripeName: they were named by title.
+    const linkName = get(p, 'stripeName') ?? title;
+    const upToDate = get(p, 'stripePriceCents') === cents && linkName === name;
+    if (!RESET && linkId && get(p, 'stripeLink') && upToDate) { await save(p); continue; }
+
+    if (linkId) { await deactivate(linkId); console.log(`  – old link off (${RESET ? 'replacing all links' : 'price or ID changed'}): ${p.slug}`); }
     const tier = String(get(p, 'shipping') ?? 'medium');
     if (DRY) {
       console.log(`  + would create link: ${p.slug} ($${cents / 100}, ${tier} shipping)`);
@@ -210,7 +217,7 @@ for (const p of pieces) {
     }
     const pieceUrl = `${config.siteUrl}/piece/${p.slug}/`;
     const product = await stripe.products.create(
-      { name: title, url: pieceUrl, tax_code: config.taxCode, metadata: { piece: p.slug } }
+      { name, url: pieceUrl, tax_code: config.taxCode, metadata: { piece: p.slug, item_id: itemId } }
     );
     const price = await stripe.prices.create(
       { product: product.id, unit_amount: cents, currency: config.currency, tax_behavior: 'exclusive' }
@@ -227,13 +234,14 @@ for (const p of pieces) {
         shipping_options: [{ shipping_rate: await shippingRate(tier) }],
         automatic_tax: { enabled: Boolean(config.automaticTax) },
         after_completion: { type: 'redirect', redirect: { url: `${config.siteUrl}/thanks/` } },
-        metadata: { piece: p.slug },
-        payment_intent_data: { description: `${title} (${p.slug})`, metadata: { piece: p.slug } },
+        metadata: { piece: p.slug, item_id: itemId },
+        payment_intent_data: { description: `${name} (${p.slug})`, metadata: { piece: p.slug, item_id: itemId } },
       }
     );
     set(p, 'stripeLink', link.url);
     set(p, 'stripeLinkId', link.id);
     set(p, 'stripePriceCents', cents);
+    if (itemId) set(p, 'stripeName', name); else del(p, 'stripeName');
     await save(p);
     counts.created++;
     console.log(`  + link created: ${p.slug} ($${cents / 100})`);
