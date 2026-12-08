@@ -1,5 +1,6 @@
 ---
 title: Dark Bowl with Carved Pattern
+itemId: "1002"
 images:
   - ../../assets/pieces/2026-12-07-dark-bowl-with-carved-pattern-1.jpg
   - ../../assets/pieces/2026-12-07-dark-bowl-with-carved-pattern-2.jpg
