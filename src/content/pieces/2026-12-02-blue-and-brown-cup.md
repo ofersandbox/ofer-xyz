@@ -15,5 +15,4 @@ weight: 8.3
 stripeLinkId: plink_1UiMpkC5LELKHwgtoWICuMPh
 stripePriceCents: 2600
 soldDate: 2026-12-07
-soldShowUntil: 2026-12-10
 ---
