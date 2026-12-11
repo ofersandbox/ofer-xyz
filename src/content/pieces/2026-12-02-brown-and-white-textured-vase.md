@@ -15,5 +15,4 @@ stripeLinkId: plink_1UkVQZC5LELKHwgtbo2acWHs
 stripePriceCents: 3600
 stripeName: Brown and White Textured Vase (ID 1010)
 soldDate: 2026-12-08
-soldShowUntil: 2026-12-11
 ---
