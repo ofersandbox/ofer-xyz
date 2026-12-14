@@ -12,7 +12,7 @@ const active = (href: string) => path.startsWith(href) || (href === '/shop/' && 
 <header class="site-header">
   <div class="wrap bar">
     <a class="logo" href="/" aria-label={`${SITE.name} home`}>
-      <svg viewBox="205 66 316 556" aria-hidden="true"><g fill="currentColor"><ellipse cx="363" cy="166" rx="50" ry="93"/><ellipse cx="288" cy="197" rx="78" ry="55" transform="rotate(28 288 197)"/><ellipse cx="438" cy="197" rx="78" ry="55" transform="rotate(-28 438 197)"/></g><g fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"><path d="M362 240C335 285 345 330 360 370C380 420 372 440 350 465C320 500 315 535 362 585"/><path d="M352 405C330 385 300 390 282 397C265 403 252 395 245 385"/><path d="M375 480C395 482 415 485 432 470C445 460 450 455 453 452"/></g></svg>
+      <img src="/logo.svg" alt="" width="40" height="40" />
       <span>{SITE.name}</span>
     </a>
     <nav aria-label="Main">
@@ -27,7 +27,7 @@ const active = (href: string) => path.startsWith(href) || (href === '/shop/' && 
   .site-header { border-bottom: 1px solid var(--bisque); background: rgb(244 237 226 / 85%); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 10; }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1rem; }
   .logo { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--ink); font: 500 1.45rem var(--serif); }
-  .logo svg { height: 38px; width: auto; aspect-ratio: 316 / 556; color: var(--clay-dark); }
+  .logo img { width: 40px; height: 40px; display: block; }
   nav { display: flex; gap: clamp(0.9rem, 3vw, 2rem); flex-wrap: wrap; }
   nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding-block: 0.25rem; border-bottom: 2px solid transparent; }
   nav a:hover, nav a[aria-current='page'] { border-color: var(--clay); color: var(--ink); }
