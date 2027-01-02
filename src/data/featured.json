@@ -1,7 +1,8 @@
 {
-  "date": "2027-01-01",
-  "piece": "2026-12-04-speckled-and-green-bowl",
+  "date": "2027-01-02",
+  "piece": "2026-12-05-greenish-vase-with-carvings",
   "recent": [
+    "2026-12-05-greenish-vase-with-carvings",
     "2026-12-04-speckled-and-green-bowl",
     "2026-12-02-dark-tall-bowl-with-pattern",
     "2026-12-02-green-and-white-speckled-bowl",
@@ -30,7 +31,6 @@
     "2026-12-01-colorful-small-vase",
     "2026-12-02-green-and-speckled-wide-vase",
     "2026-12-02-green-and-speckled-vase",
-    "2026-12-02-dark-cup",
-    "2026-12-02-white-vase-with-wavy-green-and-red"
+    "2026-12-02-dark-cup"
   ]
 }
